@@ -1,0 +1,51 @@
+// デザイン基準幅
+$pc-design: 1440 !default;
+$sp-design: 375 !default;
+
+// コンテンツ幅
+$content-width: 1000;
+
+// コンテンツ左右の最低余白
+$pc-gutter: 20;
+$sp-gutter: 16;
+
+// リキッド基準幅
+$pc-liquid: $content-width + ($pc-gutter * 2);
+$sp-liquid: 480;
+
+// ブレイクポイント（min-width）
+$bp: (
+  md: 751,
+  lg: 1024,
+  xl: 1280
+);
+
+// フォント
+$font-sans: "Noto Sans JP", sans-serif;
+$font-en: "Barlow", sans-serif;
+
+//カラー
+$color-bk:#132342;
+$color-wh:#fff;
+$color-lb:#0DCAF0;
+$color-lb2:#DFF1FF;
+$color-yl:#FEE337;
+$color-yl2:#FEEB73;
+$color-bl:#1C2D8D;
+$color-gy:#747474;
+$color-gy2:#F6F6F8;
+$color-gy3:#D1D1D1;
+$color-line:#06C755;
+
+// 旧CSSカスタムプロパティ
+// Sass変数への移行完了後に削除
+:root {
+  --navy: #{$color-bl};
+  --ink: #{$color-bk};
+  --blue: #212d9e;
+  --cyan: #{$color-lb};
+  --yellow: #{$color-yl};
+  --paper: #{$color-gy2};
+  --white: #{$color-wh};
+  --content: #{$content-width}px;
+}

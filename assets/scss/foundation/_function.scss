@@ -1,0 +1,29 @@
+@use "sass:math";
+@use "./variables" as *;
+
+// PC：画面全体を基準としたリキッド
+@function get-pc-vw($px, $base: $pc-design) {
+    @return math.div($px, $base) * 100vw;
+}
+
+// SP：拡大上限付きリキッド
+@function get-sp-vw($px, $base: $sp-design) {
+    @return min(#{math.div($px, $base) * 100}vw,
+        #{math.div($px, $base) * $sp-liquid}px);
+}
+
+// PC：コンテンツ内の上限付きリキッド
+@function get-content-vw($px, $base: $pc-liquid) {
+    @return min(#{math.div($px, $base) * 100}vw,
+        #{$px}px);
+}
+
+// PCカンプ基準のリキッド（1440px以上で固定）
+@function get-pc-fluid($px) {
+    @return min(#{$px}px, get-pc-vw($px));
+}
+
+// pxからremへの変換
+@function rem($px) {
+    @return math.div($px, 16) * 1rem;
+}

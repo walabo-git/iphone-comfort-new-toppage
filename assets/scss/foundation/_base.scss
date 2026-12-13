@@ -1,0 +1,45 @@
+@use "./variables" as *;
+@use "./mixin" as mq;
+
+body {
+  font-family: $font-sans;
+}
+
+// スキップリンク
+.skip {
+  position: absolute;
+  left: -9999px;
+
+  &:focus {
+    left: 12px;
+    top: 12px;
+    z-index: 100;
+    background: $color-wh;
+    padding: 8px;
+  }
+}
+
+// 共通コンテンツ幅
+.container {
+  width: calc(100% - #{$sp-gutter * 2}px);
+  max-width: #{$content-width}px;
+  margin-inline: auto;
+
+  @include mq.mq(md) {
+    width: calc(100% - #{$pc-gutter * 2}px);
+  }
+}
+
+.is-sp {
+  @include mq.mq(md) {
+    display: none !important;
+  }
+}
+
+.is-pc {
+  display: none !important;
+
+  @include mq.mq(md) {
+    display: revert !important;
+  }
+}

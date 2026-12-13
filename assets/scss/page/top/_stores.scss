@@ -1,0 +1,72 @@
+@use "../../foundation/variables" as *;
+@use "../../foundation/mixin" as mq;
+@use "../../foundation/function" as *;
+
+.stores {
+  &.section {
+    padding: get-sp-vw(48) 0;
+    background: $color-wh;
+    text-align: center;
+
+    @include mq.mq(md) {
+      padding: get-content-vw(100) 0;
+    }
+  }
+  
+
+  .section-title {
+    margin-bottom: get-sp-vw(40);
+    line-height: 1.4;
+
+    @include mq.mq(md) {
+      margin-bottom: get-content-vw(40);
+      line-height: 1.2;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: get-sp-vw(16);
+    margin-bottom: get-sp-vw(32);
+
+    @include mq.mq(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: get-content-vw(20);
+      margin-bottom: get-content-vw(40);
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 343 / 210;
+      object-fit: cover;
+      border-radius: 10px;
+
+      @include mq.mq(md) {
+        aspect-ratio: 490 / 300;
+      }
+    }
+  }
+
+  & &__button {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: get-sp-vw(20) get-sp-vw(8);
+    gap: get-sp-vw(10);
+    font-size: clamp(16px, get-sp-vw(20), 24px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .06em;
+    white-space: nowrap;
+
+    @include mq.mq(md) {
+      width: auto;
+      padding: get-content-vw(20) get-content-vw(46);
+      gap: get-content-vw(10);
+      font-size: get-content-vw(22);
+    }
+  }
+}

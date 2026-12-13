@@ -1,0 +1,502 @@
+@use "../../foundation/variables" as *;
+@use "../../foundation/mixin" as mq;
+@use "../../foundation/function" as *;
+
+// 相談タブ・アコーディオン
+.consult {
+  &.section {
+    position: relative;
+    z-index: 1;
+    margin-top: calc(-1 * get-sp-vw(274));
+    padding: 0 0 clamp(55px, get-sp-vw(65), 85px);
+    background: transparent;
+
+    @include mq.mq(md) {
+      position: static;
+      z-index: auto;
+      margin-top: 0;
+      padding: get-content-vw(100) 0;
+    }
+  }
+
+  &__tabs {
+    display: none;
+
+    @include mq.mq(md) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: get-content-vw(20);
+    }
+  }
+
+  &__tabs[hidden],
+  &__panel[hidden] {
+    display: none !important;
+  }
+
+  &__panels {
+    display: grid;
+    gap: clamp(20px, get-sp-vw(24), 32px);
+
+    @include mq.mq(md) {
+      display: block;
+    }
+  }
+
+  &__item {
+    border: 2px solid $color-gy3;
+    border-radius: clamp(8px, get-sp-vw(10), 14px);
+    box-shadow: 0 3px 4px rgba(19, 35, 66, .1);
+    overflow: hidden;
+
+    @include mq.mq(md) {
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: visible;
+    }
+
+    &.is-open {
+      border-color: $color-yl;
+    }
+  }
+
+  &__trigger {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    position: relative;
+    gap: clamp(5px, get-sp-vw(6), 8px);
+    padding: clamp(15px, get-sp-vw(18), 24px) clamp(38px, get-sp-vw(44), 58px) clamp(15px, get-sp-vw(18), 24px) clamp(18px, get-sp-vw(22), 30px);
+    background: $color-wh;
+    border: 0;
+    color: $color-bk;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+
+    @include mq.mq(md) {
+      align-items: center;
+      text-align: center;
+      gap: get-content-vw(12);
+      padding: get-content-vw(18) get-content-vw(4);
+      min-height: get-content-vw(146);
+      border: 1px solid $color-gy2;
+      border-bottom: 6px solid $color-gy3;
+      border-radius: get-content-vw(10) get-content-vw(10) 0 0;
+    }
+  }
+
+  &__trigger[aria-expanded="true"],
+  &__trigger[aria-selected="true"] {
+    background: $color-yl2;
+    border-bottom: 4px solid $color-gy;
+
+    @include mq.mq(md) {
+      border-bottom: 6px solid $color-gy;
+    }
+  }
+
+  &__pill {
+    display: block;
+    border: 1px solid $color-lb;
+    border-radius: 50px;
+    padding: 2px clamp(10px, get-sp-vw(12), 16px);
+    color: $color-bl;
+    background: $color-wh;
+    font-size: clamp(11px, get-sp-vw(12), 15px);
+    font-weight: 700;
+    line-height: 1.35;
+
+    @include mq.mq(md) {
+      font-size: get-content-vw(20);
+      padding: get-content-vw(3) get-content-vw(14);
+      white-space: nowrap;
+    }
+  }
+
+  &__trigger strong {
+    font-size: clamp(19px, get-sp-vw(21), 26px);
+    line-height: 1.4;
+
+    @include mq.mq(md) {
+      font-size: get-content-vw(20);
+    }
+  }
+
+  &__arrow {
+    position: absolute;
+    right: clamp(20px, get-sp-vw(24), 32px);
+    top: 50%;
+    width: clamp(11px, get-sp-vw(13), 17px);
+    height: clamp(11px, get-sp-vw(13), 17px);
+    border-right: 2px solid $color-lb;
+    border-bottom: 2px solid $color-lb;
+    transform: translateY(-70%) rotate(45deg);
+
+    @include mq.mq(md) {
+      position: static;
+      transform: rotate(45deg);
+      width: get-content-vw(15);
+      height: get-content-vw(15);
+    }
+  }
+
+  &__trigger[aria-expanded="true"] &__arrow {
+    transform: translateY(-25%) rotate(225deg);
+  }
+
+  &__panel {
+    background: $color-gy2;
+    padding: clamp(20px, get-sp-vw(24), 32px) clamp(10px, get-sp-vw(12), 16px);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(20px, get-sp-vw(24), 32px);
+
+    @include mq.mq(md) {
+      padding: get-content-vw(52) get-content-vw(24);
+      gap: get-content-vw(40);
+      border-radius: 0 0 get-content-vw(10) get-content-vw(10);
+      box-shadow: 0 4px 4px rgba(19, 35, 66, .1);
+    }
+  }
+
+  &__badges {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(15px, get-sp-vw(18), 24px);
+    width: min(100%, 320px);
+
+    @include mq.mq(md) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      width: get-content-vw(580);
+      gap: get-content-vw(16);
+    }
+  }
+
+  &__badge {
+    aspect-ratio: 1;
+    border: 2px solid $color-lb;
+    border-radius: 50%;
+    background: $color-wh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: $color-bk;
+    line-height: 1.15;
+
+    >span {
+      font-size: clamp(12px, get-sp-vw(17), 20px);
+      font-weight: 700;
+      white-space: nowrap;
+
+      @include mq.mq(md) {
+        font-size: get-content-vw(20);
+      }
+    }
+
+    b {
+      font-family: $font-en;
+      font-size: clamp(48px, get-sp-vw(60), 76px);
+      font-weight: 700;
+      font-style: italic;
+      line-height: .95;
+      color: $color-bl;
+
+      @include mq.mq(md) {
+        font-size: get-content-vw(76);
+      }
+    }
+
+    small {
+      font-family: $font-sans;
+      font-size: clamp(14px, get-sp-vw(19), 22px);
+      font-style: normal;
+
+      @include mq.mq(md) {
+        font-size: get-content-vw(20);
+      }
+    }
+  }
+}
+
+// 比較表
+.comparison {
+  width: 100%;
+  max-width: 760px;
+  font-weight: 700;
+  color: $color-bk;
+  line-height: 1.35;
+  font-size: clamp(9px, get-sp-vw(11), 13px);
+
+  @include mq.mq(md) {
+    font-size: get-content-vw(17);
+  }
+
+  table {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 1.08fr) minmax(0, 1.25fr);
+    grid-template-rows: repeat(40, minmax(0, 1fr));
+    min-height: clamp(240px, get-sp-vw(300), 420px);
+    border-spacing: 0;
+    isolation: isolate;
+
+    @include mq.mq(md) {
+      min-height: get-content-vw(420);
+    }
+
+    &::before {
+      content: "";
+      grid-column: 4;
+      grid-row: 1 / 41;
+      border-radius: 6px 6px 0 0;
+      box-shadow: 3px 3px 5px rgba(19, 35, 66, .2);
+      z-index: -1;
+      pointer-events: none;
+
+      @include mq.mq(md) {
+        border-radius: 10px 10px 0 0;
+        box-shadow:
+          get-content-vw(4) get-content-vw(4) get-content-vw(8) rgba(19, 35, 66, .2);
+      }
+    }
+  }
+
+  thead,
+  tbody,
+  tr {
+    display: contents;
+  }
+
+  th,
+  td {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: clamp(3px, get-sp-vw(4), 6px) 2px;
+    overflow-wrap: anywhere;
+    text-align: center;
+    box-sizing: border-box;
+
+    @include mq.mq(md) {
+      padding: get-content-vw(8) get-content-vw(5);
+    }
+  }
+
+  tr {
+    @for $i from 1 through 4 {
+      > :nth-child(#{$i}) {
+        grid-column: $i;
+      }
+    }
+  }
+
+  thead th {
+    grid-row: 4 / 11;
+    background: $color-lb;
+    color: $color-wh;
+    border-radius: clamp(4px, get-sp-vw(5), 7px) clamp(4px, get-sp-vw(5), 7px) 0 0;
+    font-size: clamp(9px, get-sp-vw(12), 13px);
+
+    @include mq.mq(md) {
+      font-size: get-content-vw(20);
+      border-radius: get-content-vw(5) get-content-vw(5) 0 0;
+    }
+
+    &:nth-child(2) {
+      border-right: 1px solid $color-wh;
+    }
+  }
+
+  .comparison__corner {
+    background: transparent;
+  }
+
+  tbody th,
+  tbody td {
+    background: $color-wh;
+    border-right: 1px solid $color-gy3;
+    border-bottom: 1px solid $color-gy3;
+  }
+
+  tbody th {
+    background: #e8e8eb;
+    border-left: 1px solid $color-gy3;
+  }
+
+  // 他の修理店との比較表
+  &--shops {
+    tbody th {
+      font-size: clamp(9px, get-sp-vw(10), 12px);
+
+      @include mq.mq(md) {
+        font-size: get-content-vw(17);
+      }
+    }
+  }
+
+  tbody tr:first-child>* {
+    grid-row: 11 / 21;
+    border-top: 1px solid $color-gy3;
+  }
+
+  tbody tr:nth-child(2)>* {
+    grid-row: 21 / 31;
+  }
+
+  tbody tr:nth-child(3)>* {
+    grid-row: 31 / 40;
+  }
+
+  thead .comparison__head--brand {
+    grid-row: 1 / 9;
+    background: $color-bl;
+    border-radius: clamp(5px, get-sp-vw(6), 8px) clamp(5px, get-sp-vw(6), 8px) 0 0;
+    font-size: 1.15em;
+
+    @include mq.mq(md) {
+      border-radius: get-content-vw(10) get-content-vw(10) 0 0;
+    }
+  }
+
+  tbody .comparison__brand {
+    position: relative;
+    color: $color-bl;
+    background: $color-wh;
+    border: 0;
+    border-inline: 3px solid $color-bl;
+    font-size: 1.27em;
+    font-weight: 900;
+
+    @include mq.mq(md) {
+      border-inline-width: 5px;
+    }
+
+    // 料金の強調表示
+    &--price {
+      font-size: clamp(18px, get-sp-vw(21), 28px);
+
+      @include mq.mq(md) {
+        font-size: get-content-vw(28);
+      }
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72%;
+      height: 1px;
+      background: $color-lb;
+    }
+  }
+
+  tbody tr:first-child .comparison__brand {
+    grid-row: 9 / 20;
+    border-top: 0;
+  }
+
+  tbody tr:nth-child(2) .comparison__brand {
+    grid-row: 20 / 30;
+  }
+
+  tbody tr:last-child .comparison__brand {
+    grid-row: 30 / 41;
+    border-bottom: 3px solid $color-bl;
+
+    @include mq.mq(md) {
+      border-bottom-width: 5px;
+    }
+  }
+
+  tbody tr:last-child .comparison__brand::after {
+    display: none;
+  }
+
+  small {
+    display: block;
+    font-size: inherit;
+  }
+
+  thead small {
+    font-size: .7em;
+    font-weight: 400;
+  }
+
+  &__symbol {
+    display: block;
+    position: relative;
+    width: clamp(15px, get-sp-vw(17), 23px);
+    height: clamp(15px, get-sp-vw(17), 23px);
+    margin: 0 auto clamp(3px, get-sp-vw(4), 6px);
+    color: $color-bk;
+
+    @include mq.mq(md) {
+      width: get-content-vw(36);
+      height: get-content-vw(36);
+      margin-bottom: get-content-vw(6);
+    }
+
+    &--circle {
+      border: 3px solid $color-lb;
+      border-radius: 50%;
+      box-sizing: border-box;
+
+      @include mq.mq(md) {
+        border-width: get-content-vw(6);
+      }
+    }
+
+    &--triangle {
+      background: currentColor;
+      clip-path: polygon(50% 0, 100% 90%, 0 90%, 50% 0, 50% 30%, 25% 75%, 75% 75%, 50% 30%);
+    }
+
+    &--cross {
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 100%;
+        height: 2px;
+        background: currentColor;
+
+        @include mq.mq(md) {
+          height: get-content-vw(5);
+        }
+      }
+
+      &::before {
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
+
+      &::after {
+        transform: translate(-50%, -50%) rotate(-45deg);
+      }
+    }
+  }
+
+  &__note {
+    font-size: clamp(12px, get-sp-vw(13), 16px);
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0;
+
+    @include mq.mq(md) {
+      font-size: get-content-vw(17);
+    }
+  }
+}

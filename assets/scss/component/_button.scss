@@ -1,0 +1,84 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixin" as mq;
+@use "../foundation/function" as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  min-width: 356px;
+  min-height: 66px;
+  padding: 15px 35px;
+  border-radius: 100px;
+  border: 1px solid $color-bl;
+  background: $color-bl;
+  color: $color-wh;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  font-weight: 800;
+  transition: background-color .2s, color .2s;
+  --button-arrow-bg: #{$color-wh};
+  --button-arrow-color: #{$color-bl};
+
+  span {
+    font-size: 24px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: $color-wh;
+      color: $color-bl;
+      --button-arrow-bg: #{$color-bl};
+      --button-arrow-color: #{$color-wh};
+    }
+  }
+
+  &:focus-visible {
+    background: $color-wh;
+    color: $color-bl;
+    --button-arrow-bg: #{$color-bl};
+    --button-arrow-color: #{$color-wh};
+  }
+
+  @include mq.sp {
+    min-width: 0;
+    width: 100%;
+    font-size: 16px;
+    min-height: 56px;
+  }
+}
+
+// 共通の丸型矢印（色は親ボタンから継承）
+.button-arrow {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: get-sp-vw(24);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  // 矢印の円
+  background: var(--button-arrow-bg);
+  transition: background-color .2s;
+
+  @include mq.mq(md) {
+    width: get-content-vw(24);
+  }
+
+  &::before {
+    content: "";
+    display: block;
+    width: get-sp-vw(12);
+    aspect-ratio: 1;
+    background-color: var(--button-arrow-color);
+    transition: background-color .2s;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 2 L8 6 L4 10' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+
+    @include mq.mq(md) {
+      width: get-content-vw(10);
+    }
+  }
+}

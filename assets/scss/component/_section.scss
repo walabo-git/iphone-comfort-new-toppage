@@ -1,0 +1,53 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixin" as mq;
+@use "../foundation/function" as *;
+
+// 共通セクション余白
+.section {
+  padding: clamp(56px, get-sp-vw(65), 80px) 0;
+
+  @include mq.mq(md) {
+    padding: get-content-vw(100) 0;
+  }
+}
+
+// 共通セクションタイトル
+.section-title {
+  text-align: center;
+  color: $color-bl;
+  font-size: clamp(20px, get-sp-vw(24), 30px);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  margin: 0 0 clamp(28px, get-sp-vw(32), 40px);
+
+  @include mq.mq(md) {
+    font-size: get-content-vw(30);
+    margin-bottom: get-content-vw(40);
+  }
+
+  // 月桂樹の装飾付きタイトル
+  &--leaves {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: get-sp-vw(4);
+    color: $color-wh;
+
+    @include mq.mq(md) {
+      gap: get-content-vw(15);
+    }
+
+    img {
+      width: get-sp-vw(36);
+      height: auto;
+      flex-shrink: 0;
+      object-fit: contain;
+
+      @include mq.mq(md) {
+        width: get-content-vw(45);
+        height: auto;
+      }
+    }
+  }
+}

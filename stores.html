@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="まちスマの店舗一覧。地域・条件から店舗を探せます。" name="description">
+    <title>各店舗案内-iPhone修理/スマホ修理まちスマ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,600;0,700;1,700;1,800&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
+    <script defer src="assets/js/stores.js"></script>
+    <script defer src="assets/js/footer.js"></script>
+</head>
+
+<body class="stores-page">
+    <a class="skip" href="#main">本文へ移動</a>
+    <!-- CMS：共通ヘッダー。ロゴ・店舗一覧のURLを本番ルートへ変更し、共通相談LINEを確認してください。 -->
+    <header class="header">
+        <div class="header__inner">
+            <a class="header__logo" href="index.html"><img src="assets/images/common/logo.svg" alt="まちスマ" width="160"
+                    height="36"></a>
+            <nav class="header__nav" aria-label="メインナビゲーション">
+                <a class="header__button header__button--stores" href="stores.html">店舗を探す</a>
+                <a class="header__button header__button--line"
+                    href="https://line.me/R/ti/p/@462dpvwk?oat_content=url&amp;ts=08180221" target="_blank"
+                    rel="noopener noreferrer">LINEで相談</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+        <section class="store-intro" aria-label="まちスマの特徴と店舗写真">
+            <div class="container">
+                <ul class="store-intro__trust">
+                    <li>データそのまま</li>
+                    <li>最短即日</li>
+                    <li>診断・修理<br class="is-sp">不可時は0円</li>
+                </ul>
+                <div class="store-gallery" aria-label="店舗写真">
+                    <div class="store-gallery__viewport">
+                        <div class="store-gallery__track swiper">
+                            <div class="swiper-wrapper">
+                                <div class="store-gallery__slide swiper-slide" data-slide="0">
+                                    <picture>
+                                        <source media="(max-width: 750px)"
+                                            srcset="assets/images/stores/stores_mv01-sp.webp">
+                                        <img src="assets/images/stores/stores_mv01-pc.webp" alt="まちスマの店舗内観" width="2000"
+                                            height="800">
+                                    </picture>
+                                </div>
+                                <div class="store-gallery__slide swiper-slide" data-slide="1">
+                                    <picture>
+                                        <source media="(max-width: 750px)"
+                                            srcset="assets/images/stores/stores_mv02-sp.webp">
+                                        <img src="assets/images/stores/stores_mv02-pc.webp" alt="まちスマの看板" width="2000"
+                                            height="800">
+                                    </picture>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="store-gallery__prev" aria-label="前の写真"></button>
+                        <button type="button" class="store-gallery__next" aria-label="次の写真"></button>
+                    </div>
+                    <div class="store-gallery__pagination">
+                        <button type="button" aria-label="写真1" aria-current="true" data-slide-to="0"></button>
+                        <button type="button" aria-label="写真2" data-slide-to="1"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section store-list" id="store-list">
+            <div class="container">
+                <h1 class="store-list__heading">
+                    <span class="store-list__lead">iPhone修理・スマホ修理のまちスマ</span>
+                    <span class="store-list__title">店舗一覧</span>
+                </h1>
+                <h2 class="store-filter__heading">地域・条件で絞り込み</h2>
+                <form class="store-filter" id="store-filter">
+                    <fieldset class="store-filter__group store-filter__group--region">
+                        <legend>地域</legend>
+                        <div class="store-filter__options">
+                            <label class="store-filter__option"><input type="checkbox" name="region"
+                                    value="aichi"><span>愛知県</span></label>
+                            <label class="store-filter__option"><input type="checkbox" name="region"
+                                    value="chiba"><span>千葉県</span></label>
+                        </div>
+                    </fieldset>
+                    <fieldset class="store-filter__group store-filter__group--feature">
+                        <legend>条件</legend>
+                        <div class="store-filter__options">
+                            <label class="store-filter__option"><input type="checkbox" name="feature"
+                                    value="parking"><span>駐車場あり</span></label>
+                            <label class="store-filter__option"><input type="checkbox" name="feature"
+                                    value="android"><span>Android修理</span></label>
+                            <label class="store-filter__option"><input type="checkbox" name="feature"
+                                    value="ipad"><span>iPad修理</span></label>
+                            <label class="store-filter__option"><input type="checkbox" name="feature"
+                                    value="switch"><span>Switch修理</span></label>
+                            <label class="store-filter__option"><input type="checkbox" name="feature"
+                                    value="purchase"><span>買取</span></label>
+                        </div>
+                    </fieldset>
+                    <button class="store-filter__clear" type="reset" disabled>条件をクリア</button>
+                    <p class="store-filter__note">※Android修理／iPad修理／Switch修理は、機種・症状によっては当日中に終わらず、修理にお日にちがかかる場合がございます。
+                    </p>
+                </form>
+                <div class="store-results">
+                    <div class="store-results__heading">
+                        <h2>店舗一覧</h2>
+                        <p aria-live="polite"><span id="store-count">8</span>件</p>
+                    </div>
+                    <!-- CMS：店舗カードを店舗マスタから繰り返し出力。名称・営業時間・定休日・住所・駐車場・対応タグ・電話・LINE・詳細URLを差し替え。data-region と data-features は絞り込み用（README参照）。 -->
+                    <div class="store-results__list" id="store-results">
+                        <article class="store-card" data-region="aichi"
+                            data-features="parking android ipad switch purchase">
+                            <header class="store-card__heading"><span class="store-card__region">愛知県</span>
+                                <h3>まちスマ テラスウォーク一宮店</h3>
+                            </header>
+                            <dl class="store-card__info">
+                                <div class="store-card__row">
+                                    <dt>営業時間</dt>
+                                    <dd>9:00-21:00</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>定休日</dt>
+                                    <dd>なし</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>住所</dt>
+                                    <dd>愛知県一宮市両郷町1丁目2 テラスウォーク一宮2F</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>駐車場</dt>
+                                    <dd>1,300台（立体駐車場あり）</dd>
+                                </div>
+                            </dl>
+                            <ul class="store-card__tags" aria-label="対応サービス">
+                                <li>iPhone</li>
+                                <li>Android</li>
+                                <li>iPad</li>
+                                <li>Switch</li>
+                                <li>買取</li>
+                            </ul>
+                            <div class="store-card__actions">
+                                <a class="store-card__button store-card__button--tel" href="tel:0586856002">電話<img
+                                        class="store-card__icon" src="assets/images/stores/icon_tel.svg" alt=""
+                                        width="36" height="36"></a>
+                                <a class="store-card__button store-card__button--line"
+                                    href="https://line.me/R/ti/p/@szr0548y" target="_blank"
+                                    rel="noopener noreferrer"><span class="is-pc">LINE相談</span><span
+                                        class="is-sp">LINE</span><img class="store-card__icon"
+                                        src="assets/images/stores/icon_line.svg" alt="" width="36" height="36"></a>
+                                <a class="store-card__button store-card__button--detail"
+                                    href="https://iphone-comfort.com/stores/itinomiya" target="_blank"
+                                    rel="noopener noreferrer"><span
+                                        class="is-pc">詳細を見る<small>（写真・料金・地図）</small></span><span
+                                        class="is-sp">詳細</span><span class="cta__arrow button-arrow"
+                                        aria-hidden="true"></span></a>
+                            </div>
+                        </article>
+                        <article class="store-card" data-region="aichi"
+                            data-features="parking android ipad switch purchase">
+                            <header class="store-card__heading"><span class="store-card__region">愛知県</span>
+                                <h3>まちスマ 豊川店</h3>
+                            </header>
+                            <dl class="store-card__info">
+                                <div class="store-card__row">
+                                    <dt>営業時間</dt>
+                                    <dd>11:00～20:00（14:00-15:00は休憩のため不在）</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>定休日</dt>
+                                    <dd>木曜日</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>住所</dt>
+                                    <dd>愛知県豊川市本野ケ原2丁目50</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>駐車場</dt>
+                                    <dd>あり</dd>
+                                </div>
+                            </dl>
+                            <ul class="store-card__tags" aria-label="対応サービス">
+                                <li>iPhone</li>
+                                <li>Android</li>
+                                <li>iPad</li>
+                                <li>Switch</li>
+                                <li>買取</li>
+                            </ul>
+                            <div class="store-card__actions">
+                                <a class="store-card__button store-card__button--tel" href="tel:08034297415">電話<img
+                                        class="store-card__icon" src="assets/images/stores/icon_tel.svg" alt=""
+                                        width="36" height="36"></a>
+                                <a class="store-card__button store-card__button--line"
+                                    href="https://line.me/R/ti/p/@225iavsd?ts=03091210&amp;oat_content=url"
+                                    target="_blank" rel="noopener noreferrer"><span class="is-pc">LINE相談</span><span
+                                        class="is-sp">LINE</span><img class="store-card__icon"
+                                        src="assets/images/stores/icon_line.svg" alt="" width="36" height="36"></a>
+                                <a class="store-card__button store-card__button--detail"
+                                    href="https://iphone-comfort.com/stores/toyokawa" target="_blank"
+                                    rel="noopener noreferrer"><span
+                                        class="is-pc">詳細を見る<small>（写真・料金・地図）</small></span><span
+                                        class="is-sp">詳細</span><span class="cta__arrow button-arrow"
+                                        aria-hidden="true"></span></a>
+                            </div>
+                        </article>
+                        <article class="store-card" data-region="aichi"
+                            data-features="parking android ipad switch purchase">
+                            <header class="store-card__heading"><span class="store-card__region">愛知県</span>
+                                <h3>まちスマ 豊田市駅前GAZA専門店街</h3>
+                            </header>
+                            <dl class="store-card__info">
+                                <div class="store-card__row">
+                                    <dt>営業時間</dt>
+                                    <dd>10:00-20:00</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>定休日</dt>
+                                    <dd>1月1日（元旦）</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>住所</dt>
+                                    <dd>愛知県豊田市喜多町1丁目140 GAZA専門店街2F</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>駐車場</dt>
+                                    <dd>雨にも濡れない駐車場あり（買い物された方は3時間無料）</dd>
+                                </div>
+                            </dl>
+                            <ul class="store-card__tags" aria-label="対応サービス">
+                                <li>iPhone</li>
+                                <li>Android</li>
+                                <li>iPad</li>
+                                <li>Switch</li>
+                                <li>買取</li>
+                            </ul>
+                            <div class="store-card__actions">
+                                <a class="store-card__button store-card__button--tel" href="tel:07064097693">電話<img
+                                        class="store-card__icon" src="assets/images/stores/icon_tel.svg" alt=""
+                                        width="36" height="36"></a>
+                                <a class="store-card__button store-card__button--line"
+                                    href="https://line.me/R/ti/p/@619iujea?oat_content=url&amp;ts=10041334"
+                                    target="_blank" rel="noopener noreferrer"><span class="is-pc">LINE相談</span><span
+                                        class="is-sp">LINE</span><img class="store-card__icon"
+                                        src="assets/images/stores/icon_line.svg" alt="" width="36" height="36"></a>
+                                <a class="store-card__button store-card__button--detail"
+                                    href="https://iphone-comfort.com/stores/toyota" target="_blank"
+                                    rel="noopener noreferrer"><span
+                                        class="is-pc">詳細を見る<small>（写真・料金・地図）</small></span><span
+                                        class="is-sp">詳細</span><span class="cta__arrow button-arrow"
+                                        aria-hidden="true"></span></a>
+                            </div>
+                        </article>
+                        <article class="store-card" data-region="aichi"
+                            data-features="parking android ipad switch purchase">
+                            <header class="store-card__heading"><span class="store-card__region">愛知県</span>
+                                <h3>まちスマ 岡崎店</h3>
+                            </header>
+                            <dl class="store-card__info">
+                                <div class="store-card__row">
+                                    <dt>営業時間</dt>
+                                    <dd>10:00-20:00（スタッフ不在14:00～15:00）</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>定休日</dt>
+                                    <dd>なし</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>住所</dt>
+                                    <dd>愛知県岡崎市大門2丁目10-10</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>駐車場</dt>
+                                    <dd>店舗前に6台あり</dd>
+                                </div>
+                            </dl>
+                            <ul class="store-card__tags" aria-label="対応サービス">
+                                <li>iPhone</li>
+                                <li>Android</li>
+                                <li>iPad</li>
+                                <li>Switch</li>
+                                <li>買取</li>
+                            </ul>
+                            <div class="store-card__actions">
+                                <a class="store-card__button store-card__button--tel" href="tel:08015883756">電話<img
+                                        class="store-card__icon" src="assets/images/stores/icon_tel.svg" alt=""
+                                        width="36" height="36"></a>
+                                <a class="store-card__button store-card__button--line"
+                                    href="https://line.me/R/ti/p/@657llooe" target="_blank"
+                                    rel="noopener noreferrer"><span class="is-pc">LINE相談</span><span
+                                        class="is-sp">LINE</span><img class="store-card__icon"
+                                        src="assets/images/stores/icon_line.svg" alt="" width="36" height="36"></a>
+                                <a class="store-card__button store-card__button--detail"
+                                    href="https://iphone-comfort.com/stores/okazaki" target="_blank"
+                                    rel="noopener noreferrer"><span
+                                        class="is-pc">詳細を見る<small>（写真・料金・地図）</small></span><span
+                                        class="is-sp">詳細</span><span class="cta__arrow button-arrow"
+                                        aria-hidden="true"></span></a>
+                            </div>
+                        </article>
+                        <article class="store-card" data-region="aichi"
+                            data-features="parking android ipad switch purchase">
+                            <header class="store-card__heading"><span class="store-card__region">愛知県</span>
+                                <h3>まちスマ イオン豊橋南店</h3>
+                            </header>
+                            <dl class="store-card__info">
+                                <div class="store-card__row">
+                                    <dt>営業時間</dt>
+                                    <dd>10:00-21:00</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>定休日</dt>
+                                    <dd>なし</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>住所</dt>
+                                    <dd>愛知県豊橋市野依町落合1-12 イオン豊橋南店 1F</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>駐車場</dt>
+                                    <dd>1,100台（立体駐車場あり）</dd>
+                                </div>
+                            </dl>
+                            <ul class="store-card__tags" aria-label="対応サービス">
+                                <li>iPhone</li>
+                                <li>Android</li>
+                                <li>iPad</li>
+                                <li>Switch</li>
+                                <li>買取</li>
+                            </ul>
+                            <div class="store-card__actions">
+                                <a class="store-card__button store-card__button--tel" href="tel:08034962979">電話<img
+                                        class="store-card__icon" src="assets/images/stores/icon_tel.svg" alt=""
+                                        width="36" height="36"></a>
+                                <a class="store-card__button store-card__button--line"
+                                    href="https://line.me/R/ti/p/@895gkszb" target="_blank"
+                                    rel="noopener noreferrer"><span class="is-pc">LINE相談</span><span
+                                        class="is-sp">LINE</span><img class="store-card__icon"
+                                        src="assets/images/stores/icon_line.svg" alt="" width="36" height="36"></a>
+                                <a class="store-card__button store-card__button--detail"
+                                    href="https://iphone-comfort.com/stores/toyohashi" target="_blank"
+                                    rel="noopener noreferrer"><span
+                                        class="is-pc">詳細を見る<small>（写真・料金・地図）</small></span><span
+                                        class="is-sp">詳細</span><span class="cta__arrow button-arrow"
+                                        aria-hidden="true"></span></a>
+                            </div>
+                        </article>
+                        <article class="store-card" data-region="aichi"
+                            data-features="parking android ipad switch purchase">
+                            <header class="store-card__heading"><span class="store-card__region">愛知県</span>
+                                <h3>まちスマ ドン・キホーテUNY小牧店</h3>
+                            </header>
+                            <dl class="store-card__info">
+                                <div class="store-card__row">
+                                    <dt>営業時間</dt>
+                                    <dd>11:00-20:00（15:00-16:00は休憩のため不在）</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>定休日</dt>
+                                    <dd>なし</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>住所</dt>
+                                    <dd>愛知県小牧市堀の内3丁目15番地 ドン・キホーテUNY小牧店1階</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>駐車場</dt>
+                                    <dd>1,700台（立体駐車場あり）</dd>
+                                </div>
+                            </dl>
+                            <ul class="store-card__tags" aria-label="対応サービス">
+                                <li>iPhone</li>
+                                <li>Android</li>
+                                <li>iPad</li>
+                                <li>Switch</li>
+                                <li>買取</li>
+                            </ul>
+                            <div class="store-card__actions">
+                                <a class="store-card__button store-card__button--tel" href="tel:08013956934">電話<img
+                                        class="store-card__icon" src="assets/images/stores/icon_tel.svg" alt=""
+                                        width="36" height="36"></a>
+                                <a class="store-card__button store-card__button--line"
+                                    href="https://line.me/R/ti/p/@kte0179q" target="_blank"
+                                    rel="noopener noreferrer"><span class="is-pc">LINE相談</span><span
+                                        class="is-sp">LINE</span><img class="store-card__icon"
+                                        src="assets/images/stores/icon_line.svg" alt="" width="36" height="36"></a>
+                                <a class="store-card__button store-card__button--detail"
+                                    href="https://iphone-comfort.com/stores/komaki" target="_blank"
+                                    rel="noopener noreferrer"><span
+                                        class="is-pc">詳細を見る<small>（写真・料金・地図）</small></span><span
+                                        class="is-sp">詳細</span><span class="cta__arrow button-arrow"
+                                        aria-hidden="true"></span></a>
+                            </div>
+                        </article>
+                        <article class="store-card" data-region="aichi"
+                            data-features="parking android ipad switch purchase">
+                            <header class="store-card__heading"><span class="store-card__region">愛知県</span>
+                                <h3>まちスマ イオン春日井店</h3>
+                            </header>
+                            <dl class="store-card__info">
+                                <div class="store-card__row">
+                                    <dt>営業時間</dt>
+                                    <dd>9:00-21:00</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>定休日</dt>
+                                    <dd>なし</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>住所</dt>
+                                    <dd>愛知県春日井市柏井町4丁目17 イオン春日井店3F</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>駐車場</dt>
+                                    <dd>1,800台（立体駐車場あり）</dd>
+                                </div>
+                            </dl>
+                            <ul class="store-card__tags" aria-label="対応サービス">
+                                <li>iPhone</li>
+                                <li>Android</li>
+                                <li>iPad</li>
+                                <li>Switch</li>
+                                <li>買取</li>
+                            </ul>
+                            <div class="store-card__actions">
+                                <a class="store-card__button store-card__button--tel" href="tel:08026508312">電話<img
+                                        class="store-card__icon" src="assets/images/stores/icon_tel.svg" alt=""
+                                        width="36" height="36"></a>
+                                <a class="store-card__button store-card__button--line"
+                                    href="https://line.me/R/ti/p/@409wptao" target="_blank"
+                                    rel="noopener noreferrer"><span class="is-pc">LINE相談</span><span
+                                        class="is-sp">LINE</span><img class="store-card__icon"
+                                        src="assets/images/stores/icon_line.svg" alt="" width="36" height="36"></a>
+                                <a class="store-card__button store-card__button--detail"
+                                    href="https://iphone-comfort.com/stores/kasugai" target="_blank"
+                                    rel="noopener noreferrer"><span
+                                        class="is-pc">詳細を見る<small>（写真・料金・地図）</small></span><span
+                                        class="is-sp">詳細</span><span class="cta__arrow button-arrow"
+                                        aria-hidden="true"></span></a>
+                            </div>
+                        </article>
+                        <article class="store-card" data-region="chiba"
+                            data-features="parking android ipad switch purchase">
+                            <header class="store-card__heading"><span class="store-card__region">千葉県</span>
+                                <h3>まちスマ 市原店</h3>
+                            </header>
+                            <dl class="store-card__info">
+                                <div class="store-card__row">
+                                    <dt>営業時間</dt>
+                                    <dd>10:00-20:00</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>定休日</dt>
+                                    <dd>なし</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>住所</dt>
+                                    <dd>千葉県市原市五井西5丁目13-1 シャルマンクール2</dd>
+                                </div>
+                                <div class="store-card__row">
+                                    <dt>駐車場</dt>
+                                    <dd>3台 ※お店の前にお車をお止めいただけます</dd>
+                                </div>
+                            </dl>
+                            <ul class="store-card__tags" aria-label="対応サービス">
+                                <li>iPhone</li>
+                                <li>Android</li>
+                                <li>iPad</li>
+                                <li>Switch</li>
+                                <li>買取</li>
+                            </ul>
+                            <div class="store-card__actions">
+                                <a class="store-card__button store-card__button--tel" href="tel:07023562920">電話<img
+                                        class="store-card__icon" src="assets/images/stores/icon_tel.svg" alt=""
+                                        width="36" height="36"></a>
+                                <a class="store-card__button store-card__button--line"
+                                    href="https://page.line.me/070kkcma?oat__id=6766786&amp;openQrModal=true"
+                                    target="_blank" rel="noopener noreferrer"><span class="is-pc">LINE相談</span><span
+                                        class="is-sp">LINE</span><img class="store-card__icon"
+                                        src="assets/images/stores/icon_line.svg" alt="" width="36" height="36"></a>
+                                <a class="store-card__button store-card__button--detail"
+                                    href="https://iphone-comfort.com/stores/ichihara" target="_blank"
+                                    rel="noopener noreferrer"><span
+                                        class="is-pc">詳細を見る<small>（写真・料金・地図）</small></span><span
+                                        class="is-sp">詳細</span><span class="cta__arrow button-arrow"
+                                        aria-hidden="true"></span></a>
+                            </div>
+                        </article>
+                    </div>
+                    <!-- CMS：0件表示と件数更新は stores.js が制御。IDとhidden属性を維持してください。 -->
+                    <div class="store-results__empty" id="store-empty" hidden>
+                        <p>該当する店舗がありません</p>
+                        <p>条件を変更して、もう一度お探しください。</p>
+                        <button type="reset" form="store-filter" class="store-filter__clear">条件をクリア</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section mail-repair">
+            <div class="container">
+                <div class="mail-repair__card">
+                    <div class="mail-repair__content">
+                        <div class="mail-repair__heading">
+                            <p class="mail-repair__lead">近くに店舗がない方へ</p>
+                            <h2 class="mail-repair__title"><span class="is-pc">近くに店舗が無い方は</span>郵送修理も対応しています</h2>
+                        </div>
+                        <p class="mail-repair__description"><span class="is-pc">郵送修理の受付拠点は「テラスウォーク一宮店」。</span><span
+                                class="is-sp">受付拠点：テラスウォーク一宮店。</span><br>お電話・LINEでも症状をご相談いただけます。<br>データそのまま・診断0円は郵送修理でも同様です。
+                        </p>
+                    </div>
+                    <div class="mail-repair__actions">
+                        <a class="mail-repair__button mail-repair__button--tel"
+                            href="tel:0586856002"><span>本店（一宮店）に電話<br>0586-85-6002</span><img
+                                src="assets/images/stores/icon_tel.svg" alt="" width="36" height="36"></a>
+                        <!-- CMS：受付拠点のLINE URLを設定 -->
+                        <a class="mail-repair__button mail-repair__button--line" href="https://line.me/R/ti/p/@szr0548y"
+                            target="_blank" rel="noopener noreferrer"><span>LINEで相談する</span><img
+                                src="assets/images/stores/icon_line.svg" alt="" width="36" height="36"></a>
+                        <a class="mail-repair__button mail-repair__button--detail"
+                            href="https://iphone-comfort.com/posting/delivery_repair" target="_blank"
+                            rel="noopener noreferrer"><span>郵送修理の流れを見る</span><span
+                                class="mail-repair__arrow button-arrow" aria-hidden="true"></span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section news" id="news">
+            <div class="container">
+                <h2 class="section-title">最新記事</h2>
+                <div class="news__grid">
+                    <!-- CMS：最新公開順に3件出力。個別記事URL・画像・カテゴリ・タイトル・抜粋・公開日を差し替え。現在は表示確認用の仮データです。 -->
+                    <article class="news__card">
+                        <a class="news__link" href="https://iphone-comfort.com/tips" target="_blank"
+                            rel="noopener noreferrer">
+                            <div class="news__thumb" aria-hidden="true"><!-- CMS：サムネイル画像 --></div>
+                            <ul class="news__categories">
+                                <li>テキスト</li>
+                                <li>テキスト</li>
+                            </ul>
+                            <h3 class="news__title">タイトルタイトルタイトル</h3>
+                            <p class="news__excerpt">テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                            <div class="news__meta">
+                                <time datetime="2026-11-29">2026年11月29日</time>
+                                <span class="news__arrow" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none">
+                                        <path d="M3 1L7 5L3 9" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg></span>
+                            </div>
+                        </a>
+                    </article>
+                    <article class="news__card">
+                        <a class="news__link" href="https://iphone-comfort.com/tips" target="_blank"
+                            rel="noopener noreferrer">
+                            <div class="news__thumb" aria-hidden="true"><!-- CMS：サムネイル画像 --></div>
+                            <ul class="news__categories">
+                                <li>テキスト</li>
+                                <li>テキスト</li>
+                            </ul>
+                            <h3 class="news__title">タイトルタイトルタイトル</h3>
+                            <p class="news__excerpt">テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                            <div class="news__meta">
+                                <time datetime="2026-11-28">2026年11月28日</time>
+                                <span class="news__arrow" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none">
+                                        <path d="M3 1L7 5L3 9" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg></span>
+                            </div>
+                        </a>
+                    </article>
+                    <article class="news__card">
+                        <a class="news__link" href="https://iphone-comfort.com/tips" target="_blank"
+                            rel="noopener noreferrer">
+                            <div class="news__thumb" aria-hidden="true"><!-- CMS：サムネイル画像 --></div>
+                            <ul class="news__categories">
+                                <li>テキスト</li>
+                                <li>テキスト</li>
+                            </ul>
+                            <h3 class="news__title">タイトルタイトルタイトル</h3>
+                            <p class="news__excerpt">テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                            <div class="news__meta">
+                                <time datetime="2026-11-27">2026年11月27日</time>
+                                <span class="news__arrow" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none">
+                                        <path d="M3 1L7 5L3 9" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg></span>
+                            </div>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- CMS：共通フッター。既存ページへのリンクは本番ルートへ変更してください。 -->
+    <footer class="footer">
+        <div class="footer__inner">
+            <div class="footer__group">
+                <h2>店舗情報</h2>
+                <ul>
+                    <li><a href="stores.html">店舗一覧を見る</a></li>
+                </ul>
+            </div>
+            <div class="footer__group">
+                <h2>店舗名リンク一覧</h2>
+                <!-- CMS：店舗マスタから指定順に店舗名・詳細URLを出力。footer.js が列数を調整します。 -->
+                <ul class="footer__stores">
+                    <li><a href="https://iphone-comfort.com/stores/itinomiya" target="_blank"
+                            rel="noopener noreferrer">テラスウォーク一宮店</a></li>
+                    <li><a href="https://iphone-comfort.com/stores/komaki" target="_blank"
+                            rel="noopener noreferrer">ドン・キホーテUNY小牧店</a></li>
+                    <li><a href="https://iphone-comfort.com/stores/kasugai" target="_blank"
+                            rel="noopener noreferrer">イオン春日井店</a></li>
+                    <li><a href="https://iphone-comfort.com/stores/toyohashi" target="_blank"
+                            rel="noopener noreferrer">イオン豊橋南店</a></li>
+                    <li><a href="https://iphone-comfort.com/stores/okazaki" target="_blank"
+                            rel="noopener noreferrer">岡崎店</a></li>
+                    <li><a href="https://iphone-comfort.com/stores/toyota" target="_blank"
+                            rel="noopener noreferrer">豊田市駅前GAZA専門店街</a></li>
+                    <li><a href="https://iphone-comfort.com/stores/toyokawa" target="_blank"
+                            rel="noopener noreferrer">豊川店</a></li>
+                    <li><a href="https://iphone-comfort.com/stores/ichihara" target="_blank"
+                            rel="noopener noreferrer">市原店</a></li>
+                </ul>
+            </div>
+            <div class="footer__group">
+                <h2>コラム</h2>
+                <ul>
+                    <li><a href="https://iphone-comfort.com/tips" target="_blank"
+                            rel="noopener noreferrer">スマホのお役立ち情報</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <p>運営会社：まちスマ株式会社</p><a href="https://iphone-comfort.com/privacy-policy" target="_blank"
+                rel="noopener noreferrer">プライバシーポリシー</a>
+        </div>
+    </footer>
+</body>
+
+</html>

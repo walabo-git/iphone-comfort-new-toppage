@@ -1,0 +1,160 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixin" as mq;
+@use "../foundation/function" as *;
+
+/* 共通フッター */
+.footer {
+  background: $color-bl;
+  color: $color-wh;
+  padding-block: get-sp-vw(40);
+
+  @include mq.mq(md) {
+    padding-block: get-content-vw(40);
+  }
+
+  &__inner {
+    width: calc(100% - 2 * #{get-sp-vw(16)});
+    max-width: 1160px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: get-sp-vw(32);
+
+    @include mq.mq(md) {
+      width: calc(100% - 2 * #{get-content-vw(20)});
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: get-content-vw(24);
+    }
+
+    &.is-footer-stacked {
+      flex-direction: column;
+    }
+  }
+
+  &__group {
+    &:first-child,
+    &:last-child {
+      @include mq.mq(md) {
+        flex-shrink: 0;
+        min-width: max-content;
+      }
+
+      @include mq.mq(lg) {
+        width: get-content-vw(196, 1200);
+      }
+    }
+
+    h2 {
+      font-size: max(12px, get-sp-vw(12));
+      font-weight: 400;
+      line-height: 1.5;
+      margin: 0 0 get-sp-vw(12);
+      padding-bottom: get-sp-vw(8);
+      border-bottom: 1px solid rgba($color-wh, .6);
+
+      @include mq.mq(md) {
+        font-size: 12px;
+        margin-bottom: get-content-vw(12);
+        padding-bottom: get-content-vw(8);
+      }
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    a {
+      display: inline-block;
+      font-size: max(14px, get-sp-vw(16));
+      line-height: 1.5;
+      font-weight: 500;
+      transition: opacity .2s;
+
+      @include mq.mq(md) {
+        font-size: max(14px, get-content-vw(18));
+      }
+    }
+
+    .is-footer-stacked & {
+      width: 100%;
+    }
+  }
+
+  &__stores {
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-columns: max-content;
+    gap: get-sp-vw(4) get-sp-vw(22);
+
+    @include mq.mq(md) {
+      grid-auto-flow: column;
+      grid-template-rows: repeat(var(--footer-rows, 4), auto);
+      grid-template-columns: none;
+      gap: get-content-vw(4) get-content-vw(22);
+    }
+
+    a {
+      font-size: max(14px, get-sp-vw(14));
+      font-weight: 400;
+      white-space: nowrap;
+
+      @include mq.mq(md) {
+        font-size: max(14px, get-content-vw(16));
+      }
+    }
+
+    // 店舗名が収まらない場合のみ、横方向のはみ出しを防ぐ
+    .is-footer-stacked & {
+      grid-auto-flow: row;
+      grid-template-rows: none;
+      grid-template-columns: minmax(0, 1fr);
+
+      a {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: get-sp-vw(8) get-sp-vw(16);
+    margin: get-sp-vw(48) auto 0;
+    width: calc(100% - 2 * #{get-sp-vw(16)});
+    font-size: 12px;
+    line-height: 1.5;
+
+    @include mq.mq(md) {
+      gap: get-content-vw(8) get-content-vw(16);
+      margin-top: get-content-vw(100);
+      width: calc(100% - 2 * #{get-content-vw(20)});
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      transition: opacity .2s;
+
+      @include mq.mq(md) {
+        border-left: 1px solid rgba($color-wh, .6);
+        padding-left: get-content-vw(16);
+      }
+    }
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      opacity: .6;
+    }
+  }
+}

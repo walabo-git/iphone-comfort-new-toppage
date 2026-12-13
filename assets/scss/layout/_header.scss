@@ -1,0 +1,101 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixin" as mq;
+@use "../foundation/function" as *;
+
+/* 共通ヘッダー */
+.header {
+  background: $color-wh;
+  box-shadow: 0 4px 5px rgba(108, 117, 137, .15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: get-sp-vw(13);
+    padding-inline: get-sp-vw(8);
+    gap: get-sp-vw(10);
+
+    @include mq.mq(md) {
+      padding-block: get-content-vw(16);
+      padding-inline: get-content-vw(40);
+      gap: get-content-vw(24);
+    }
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    img {
+      display: block;
+      width: get-sp-vw(107);
+      height: auto;
+
+      @include mq.mq(md) {
+        width: get-content-vw(160);
+      }
+    }
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: get-sp-vw(6);
+
+    @include mq.mq(md) {
+      gap: get-content-vw(30);
+    }
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: get-sp-vw(12) get-sp-vw(20);
+    border-radius: 100px;
+    color: $color-wh;
+    font-size: get-sp-vw(14);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .08em;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: inset 0 0 0 1px var(--header-button-color);
+    transition: background-color .2s, color .2s;
+
+    @include mq.mq(md) {
+      padding: get-content-vw(14) get-content-vw(30);
+      font-size: get-content-vw(20);
+    }
+
+
+    &--stores {
+      --header-button-color: #{$color-bl};
+      background: var(--header-button-color);
+    }
+
+    &--line {
+      --header-button-color: #{$color-line};
+      background: var(--header-button-color);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: $color-wh;
+        color: var(--header-button-color);
+      }
+    }
+
+    &:focus-visible {
+      background: $color-wh;
+      color: var(--header-button-color);
+      outline: 2px solid var(--header-button-color);
+      outline-offset: 3px;
+    }
+
+  }
+}

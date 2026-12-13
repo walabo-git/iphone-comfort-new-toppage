@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="安心して相談できるiPhone・スマホ修理店 まちスマ。" name="description">
+    <title>安心して相談できるiPhone・スマホ修理店｜まちスマ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,600;0,700;1,700;1,800&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script defer="" src="assets/js/main.js"></script>
+    <script defer src="assets/js/footer.js"></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">本文へ移動</a>
+    <!-- CMS：共通ヘッダー。ロゴ・店舗一覧のURLを本番ルートへ変更し、共通相談LINEを確認してください。 -->
+    <header class="header">
+        <div class="header__inner">
+            <a class="header__logo" href="index.html"><img src="assets/images/common/logo.svg" alt="まちスマ" width="160"
+                    height="36"></a>
+            <nav class="header__nav" aria-label="メインナビゲーション">
+                <a class="header__button header__button--stores" href="stores.html">店舗を探す</a>
+                <a class="header__button header__button--line"
+                    href="https://line.me/R/ti/p/@462dpvwk?oat_content=url&amp;ts=08180221" target="_blank"
+                    rel="noopener noreferrer">LINEで相談</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section aria-labelledby="hero-title" class="hero">
+            <div class="hero__body">
+                <h1 id="hero-title" class="hero__headline">
+                    <span class="hero__top">
+                        <span class="hero__highlight">安心</span>して<span class="hero__emphasis">相談</span>できる
+                    </span>
+                    <span class="hero__title">iPhone・スマホ修理店</span>
+                    <img src="assets/images/common/logo.svg" alt="まちスマ" class="hero__logo">
+                </h1>
+                <ul class="hero__badges">
+                    <li class="zero-badge">
+                        <span class="zero-badge__label">相談</span>
+                        <span class="zero-badge__price">0<small>円</small></span>
+                    </li>
+                    <li class="zero-badge">
+                        <span class="zero-badge__label">診断</span>
+                        <span class="zero-badge__price">0<small>円</small></span>
+                    </li>
+                    <li class="zero-badge">
+                        <span class="zero-badge__label">見積</span>
+                        <span class="zero-badge__price">0<small>円</small></span>
+                    </li>
+                    <li class="zero-badge">
+                        <span class="zero-badge__label">修理不可時</span>
+                        <span class="zero-badge__price">0<small>円</small></span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="consult section" id="consult">
+            <div class="container">
+                <div aria-label="相談内容" class="consult__tabs" hidden="" role="tablist">
+                </div>
+                <div class="consult__panels">
+                    <div class="consult__item">
+                        <button aria-controls="consult-panel-0" aria-expanded="true" class="consult__trigger"
+                            data-tab="0" id="consult-tab-0" type="button">
+                            <span class="consult__pill">すぐに</span>
+                            <strong>相談したい方</strong>
+                            <span aria-hidden="true" class="consult__arrow"></span>
+                        </button>
+                        <div aria-labelledby="consult-tab-0" class="consult__panel" id="consult-panel-0" role="region">
+                            <div class="consult__badges">
+                                <div class="consult__badge">
+                                    <span>相談料</span>
+                                    <b>0<small>円</small></b>
+                                </div>
+                                <div class="consult__badge">
+                                    <span>診断料</span>
+                                    <b>0<small>円</small></b>
+                                </div>
+                                <div class="consult__badge">
+                                    <span>見積</span>
+                                    <b>0<small>円</small></b>
+                                </div>
+                                <div class="consult__badge">
+                                    <span>修理不可時</span>
+                                    <b>0<small>円</small></b>
+                                </div>
+                            </div>
+                            <div class="store-cta">
+                                <p class="store-cta__title">
+                                    近くの店舗を探して相談する
+                                </p>
+                                <a class="button store-cta__button" href="stores.html">
+                                    近くの店舗を探す
+                                    <span class="store-cta__arrow button-arrow" aria-hidden="true"></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="consult__item">
+                        <button aria-controls="consult-panel-1" aria-expanded="false" class="consult__trigger"
+                            data-tab="1" id="consult-tab-1" type="button">
+                            <span class="consult__pill">メーカー・ショップ窓口との</span>
+                            <strong>違いを知りたい方</strong>
+                            <span aria-hidden="true" class="consult__arrow">
+                            </span>
+                        </button>
+                        <div aria-labelledby="consult-tab-1" class="consult__panel" hidden="" id="consult-panel-1"
+                            role="region">
+                            <div class="comparison">
+                                <table role="table">
+                                    <thead role="rowgroup">
+                                        <tr role="row">
+                                            <th role="columnheader" class="comparison__corner" scope="col">
+                                            </th>
+                                            <th role="columnheader" class="comparison__head" scope="col">メーカー<br
+                                                    class="is-sp">窓口</th>
+                                            <th role="columnheader" class="comparison__head" scope="col">ショップ<br
+                                                    class="is-sp">窓口</th>
+                                            <th role="columnheader" class="comparison__head comparison__head--brand"
+                                                scope="col">まちスマ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody role="rowgroup">
+                                        <tr role="row">
+                                            <th role="rowheader" scope="row">データ<br class="is-sp">そのまま</th>
+                                            <td role="cell" class="">
+                                                <!-- 三角 -->
+                                                <span class="comparison__symbol comparison__symbol--triangle"
+                                                    aria-hidden="true"></span>
+                                                <small>交換だと<br class="is-sp">初期化</small>
+                                            </td>
+                                            <td role="cell" class="">
+                                                <!-- バツ -->
+                                                <span class="comparison__symbol comparison__symbol--cross"
+                                                    aria-hidden="true"></span>
+                                                <small>初期化<br class="is-sp">される</small>
+                                            </td>
+                                            <td role="cell" class="comparison__brand">
+                                                <!-- 丸 -->
+                                                <span class="comparison__symbol comparison__symbol--circle"
+                                                    aria-hidden="true"></span>
+                                                <small>そのまま<br class="is-sp">修理</small>
+                                            </td>
+                                        </tr>
+                                        <tr role="row">
+                                            <th role="rowheader" scope="row">即日対応・<br class="is-sp">予約</th>
+                                            <td role="cell" class="">
+                                                <!-- バツ -->
+                                                <span class="comparison__symbol comparison__symbol--cross"
+                                                    aria-hidden="true"></span>
+                                                <small>基本厳しい</small>
+                                            </td>
+                                            <td role="cell" class="">
+                                                <!-- バツ -->
+                                                <span class="comparison__symbol comparison__symbol--cross"
+                                                    aria-hidden="true"></span>
+                                                <small>基本厳しい</small>
+                                            </td>
+                                            <td role="cell" class="comparison__brand">
+                                                <!-- 丸 -->
+                                                <span class="comparison__symbol comparison__symbol--circle"
+                                                    aria-hidden="true"></span>
+                                                <small>最短即日</small>
+                                            </td>
+                                        </tr>
+                                        <tr role="row">
+                                            <th role="rowheader" scope="row">気軽に相談<br class="is-sp">できるか</th>
+                                            <td role="cell" class="">予約制で<br>待ち時間も</td>
+                                            <td role="cell" class="">混雑時は<br>相談しづらい</td>
+                                            <td role="cell" class="comparison__brand">相談のみも<br class="is-sp">可能</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="comparison__note">メーカーやショップの窓口に依頼して<br
+                                    class="is-sp">データが消えて戻らない…<br>そんな相談も多く寄せられています</p>
+                            <div class="store-cta">
+                                <p class="store-cta__title">近くの店舗を探して相談する</p>
+                                <a class="button store-cta__button" href="stores.html">
+                                    近くの店舗を探す
+                                    <span class="store-cta__arrow button-arrow" aria-hidden="true"></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="consult__item">
+                        <button aria-controls="consult-panel-2" aria-expanded="false" class="consult__trigger"
+                            data-tab="2" id="consult-tab-2" type="button">
+                            <span class="consult__pill">他の修理店との</span>
+                            <strong>違いを知りたい方</strong>
+                            <span aria-hidden="true" class="consult__arrow">
+                            </span>
+                        </button>
+                        <div aria-labelledby="consult-tab-2" class="consult__panel" hidden="" id="consult-panel-2"
+                            role="region">
+                            <div class="comparison comparison--shops">
+                                <table role="table">
+                                    <thead role="rowgroup">
+                                        <tr role="row">
+                                            <th role="columnheader" class="comparison__corner" scope="col">
+                                            </th>
+                                            <th role="columnheader" class="comparison__head" scope="col">
+                                                A社<small>（大手修理<br class="is-sp">チェーン店）</small></th>
+                                            <th role="columnheader" class="comparison__head" scope="col">
+                                                B社<small>（個人経営店）</small></th>
+                                            <th role="columnheader" class="comparison__head comparison__head--brand"
+                                                scope="col">まちスマ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody role="rowgroup">
+                                        <tr role="row">
+                                            <th role="rowheader" scope="row">金額の<br>分かりやすさ</th>
+                                            <td role="cell" class="">詳細説明<br class="is-sp">なし</td>
+                                            <td role="cell" class="">オプション<br class="is-sp">種類が<br class="is-pc">多く<br
+                                                    class="is-sp">わかりづらい</td>
+                                            <td role="cell" class="comparison__brand">工程ごと<br class="is-sp">に明示</td>
+                                        </tr>
+                                        <tr role="row">
+                                            <th role="rowheader" scope="row">診断・<br class="is-sp">修理不可時<br>の費用</th>
+                                            <td role="cell" class="">発生する<br class="is-sp">ケースあり</td>
+                                            <td role="cell" class="">発生する<br class="is-sp">ケースあり</td>
+                                            <td role="cell" class="comparison__brand comparison__brand--price">0円</td>
+                                        </tr>
+                                        <tr role="row">
+                                            <th role="rowheader" scope="row">代替機</th>
+                                            <td role="cell" class="">ないケースが<br class="is-sp">多い</td>
+                                            <td role="cell" class="">ないケースが<br class="is-sp">多い</td>
+                                            <td role="cell" class="comparison__brand">貸出あり</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="store-cta">
+                                <p class="store-cta__title">
+                                    近くの店舗を探して相談する
+                                </p>
+                                <a class="button store-cta__button" href="stores.html">
+                                    近くの店舗を探す
+                                    <span class="store-cta__arrow button-arrow" aria-hidden="true"></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section numbers" id="numbers">
+            <div class="container">
+                <h2 class="section-title section-title--leaves"><img alt=""
+                        src="assets/images/top/laurel-left.svg" />数字で見るまちスマ<img alt=""
+                        src="assets/images/top/laurel-right.svg" /></h2>
+                <div class="numbers__grid">
+                    <article class="number-card">
+                        <div class="number-card__value">
+                            <small class="number-card__label--vertical">累計</small><strong>10</strong><span>万台＋</span>
+                        </div><img alt="" loading="lazy" src="assets/images/top/numbers_icon01.svg" />
+                        <p>修理実績</p>
+                    </article>
+                    <article class="number-card">
+                        <div class="number-card__value"><small>口コミ</small><strong>4.8</strong><span>＋</span></div>
+                        <img class="number-card__stars" alt="" loading="lazy"
+                            src="assets/images/top/numbers_icon_fivestar.svg" />
+                        <p>Google口コミ平均</p>
+                    </article>
+                    <article class="number-card">
+                        <div class="number-card__value"><small>最短</small><strong>30</strong><span>分</span></div><img
+                            alt="" loading="lazy" src="assets/images/top/numbers_icon_time.svg" />
+                        <p>即日修理対応</p>
+                    </article>
+                    <article class="number-card">
+                        <div class="number-card__value"><strong>0</strong><span>円</span></div><img alt="" loading="lazy"
+                            src="assets/images/top/numbers_icon_price.svg" />
+                        <p>相談・診断・<br />修理不可時の費用</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section reasons" id="features">
+            <div class="container">
+                <h2 class="section-title">「安心」と選ばれる理由</h2>
+                <div class="reasons__grid">
+                    <article class="reason">
+                        <div class="reason__image"><img alt="" height="220" loading="lazy"
+                                src="assets/images/top/reason_point01_pc.webp" width="220" /><span
+                                class="reason__num"><small>Point</small>01</span></div>
+                        <div class="reason__body">
+                            <h3>修理不可時は0円</h3>
+                            <p>直せなかった場合や診断のみでも<br>費用は一切いただきません。</p>
+                        </div>
+                    </article>
+                    <article class="reason">
+                        <div class="reason__image"><img alt="" height="220" loading="lazy"
+                                src="assets/images/top/reason_point02_pc.webp" width="220" /><span
+                                class="reason__num"><small>Point</small>02</span></div>
+                        <div class="reason__body">
+                            <h3>最短即日、当日対応</h3>
+                            <p>お預かりからその場でお渡しまで<br>最短30分。</p>
+                        </div>
+                    </article>
+                    <article class="reason">
+                        <div class="reason__image"><img alt="" height="220" loading="lazy"
+                                src="assets/images/top/reason_point03_pc.webp" width="220" /><span
+                                class="reason__num"><small>Point</small>03</span></div>
+                        <div class="reason__body">
+                            <h3>データそのままでの修理</h3>
+                            <p>交換ではなく修理対応が基本。<br>初期化の心配がありません。</p>
+                        </div>
+                    </article>
+                    <article class="reason">
+                        <div class="reason__image"><img alt="" height="220" loading="lazy"
+                                src="assets/images/top/reason_point04_pc.webp" width="220" /><span
+                                class="reason__num"><small>Point</small>04</span></div>
+                        <div class="reason__body">
+                            <h3>他店で断られた案件でも修理実績あり</h3>
+                            <p>他社で「対応できない」と言われた<br class="is-pc">症状も、まずはご相談ください。</p>
+                        </div>
+                    </article>
+                    <article class="reason">
+                        <div class="reason__image"><img alt="" height="220" loading="lazy"
+                                src="assets/images/top/reason_point05_pc.webp" width="220" /><span
+                                class="reason__num"><small>Point</small>05</span></div>
+                        <div class="reason__body">
+                            <h3>どうしたらいいのか<br>相談から可能</h3>
+                            <p>直るのか分からない、<br>費用の見当がつかない…<br>という段階からお気軽に。</p>
+                        </div>
+                    </article>
+                    <article class="reason">
+                        <div class="reason__image"><img alt="" height="220" loading="lazy"
+                                src="assets/images/top/reason_point06_pc.webp" width="220" /><span
+                                class="reason__num"><small>Point</small>06</span></div>
+                        <div class="reason__body">
+                            <h3>保証も代替機貸出も充実</h3>
+                            <p>期間内なら回数制限なく再修理保証。<br class="is-pc">修理中の代替機貸出もあります。<br>（対応機種・在庫は店舗に<br
+                                    class="is-pc">ご確認ください）</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section repair" id="menu">
+            <div class="container">
+                <h2 class="section-title">まちスマの<br class="is-sp">修理対応メニュー</h2>
+                <div class="repair__box">
+                    <div class="repair__grid">
+                        <article>
+                            <h3>iPhone</h3><img alt="" loading="lazy" src="assets/images/top/menu_icon_iphone.svg" />
+                            <p>全般修理可能</p>
+                        </article>
+                        <article>
+                            <h3>Android</h3><img alt="" loading="lazy" src="assets/images/top/menu_icon_android.svg" />
+                            <p>全般修理可能</p>
+                        </article>
+                        <article>
+                            <h3>iPad</h3><img alt="" loading="lazy" src="assets/images/top/menu_icon_iPad.svg" />
+                            <p>全般修理可能</p>
+                        </article>
+                        <article>
+                            <h3>ゲーム機</h3><img alt="" loading="lazy" src="assets/images/top/menu_icon_game.svg" />
+                            <p>全般修理可能</p>
+                        </article>
+                    </div>
+                </div>
+                <div class="store-cta repair__cta">
+                    <p class="store-cta__title">店舗に相談する</p>
+                    <p class="repair__note">お使いの機種・症状に応じた<br class="is-sp">正確な料金は店舗でご案内します。</p>
+                    <a class="button store-cta__button" href="stores.html">近くの店舗を探す<span
+                            class="store-cta__arrow button-arrow" aria-hidden="true"></span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section reviews" id="reviews">
+            <div class="container">
+                <h2 class="section-title">お客様の声</h2>
+                <div class="reviews__panel">
+                    <div class="reviews__grid">
+                        <article class="review"><img alt="" class="review__avatar" loading="lazy"
+                                src="assets/images/top/voice_01.webp" />
+                            <div role="img" aria-label="星5つ" class="review__stars">
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                            </div>
+                            <p>データ復旧をお願いしました。諦めていた写真が戻ってきて、本当に感謝しています。説明もわかりやすく、対応も優しくしていただきました。</p>
+                            <div class="review__meta"><span>データ復旧でご利用</span><small>Googleクチコミより抜粋</small></div>
+                        </article>
+                        <article class="review"><img alt="" class="review__avatar" loading="lazy"
+                                src="assets/images/top/voice_02.webp" />
+                            <div role="img" aria-label="星5つ" class="review__stars">
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                            </div>
+                            <p>画面が割れてしまい、当日予約でも迅速に対応していただけました。修理もその日のうちに終わり、データもそのままだったので良かったです。</p>
+                            <div class="review__meta"><span>画面交換でご利用（当日対応）</span><small>Googleクチコミより抜粋</small></div>
+                        </article>
+                        <article class="review"><img alt="" class="review__avatar" loading="lazy"
+                                src="assets/images/top/voice_03.webp" />
+                            <div role="img" aria-label="星5つ" class="review__stars">
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                            </div>
+                            <p>診断の結果、高額な基板修理が必要と判断され、修理はあきらめました。診断にお手間をかけていただいたにもかかわらず、費用は一切かかりませんでした。</p>
+                            <div class="review__meta"><span>診断のみ・修理不可のケース</span><small>Googleクチコミより抜粋</small></div>
+                        </article>
+                        <article class="review"><img alt="" class="review__avatar" loading="lazy"
+                                src="assets/images/top/voice_04.webp" />
+                            <div role="img" aria-label="星5つ" class="review__stars">
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                                <img alt="" width="40" height="38" loading="lazy"
+                                    src="assets/images/top/numbers_icon_star.svg" />
+                            </div>
+                            <p>初めての利用でしたが、不安なく相談することができました。説明がわかりやすく、こちらの話をしっかり聞いてくれる姿勢に安心感がありました。</p>
+                            <div class="review__meta"><span>初めてのご相談・ご利用</span><small>Googleクチコミより抜粋</small></div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section stores" id="stores">
+            <div class="container">
+                <h2 class="section-title">店舗一覧</h2>
+                <div class="stores__grid"><img alt="まちスマ店舗内観" height="300" loading="lazy"
+                        src="assets/images/top/top_store-image01_pc.webp" width="490" /><img alt="まちスマの店舗看板"
+                        height="300" loading="lazy" src="assets/images/top/top_store-image02_pc.webp" width="490" />
+                </div><a class="button stores__button" href="stores.html">店舗一覧をすべて見る <span
+                        class="stores__arrow button-arrow" aria-hidden="true"></span></a>
+            </div>
+        </section>
+
+        <section class="section flow" id="flow">
+            <div class="container">
+                <h2 class="section-title">ご利用の流れ</h2>
+                <ol class="flow__grid">
+                    <li class="flow__item"><span class="flow__number">01</span>
+                        <div class="flow__card"><img alt="" height="150" loading="lazy"
+                                src="assets/images/top/flow_01.webp" width="184" />
+                            <div class="flow__caption"><strong>LINE/電話/<br>WEB予約で相談</strong></div>
+                        </div>
+                    </li>
+                    <li class="flow__item"><span class="flow__number">02</span>
+                        <div class="flow__card"><img alt="" height="150" loading="lazy"
+                                src="assets/images/top/flow_02.webp" width="184" />
+                            <div class="flow__caption"><strong>来店・診断</strong><small>無料</small></div>
+                        </div>
+                    </li>
+                    <li class="flow__item"><span class="flow__number">03</span>
+                        <div class="flow__card"><img alt="" height="150" loading="lazy"
+                                src="assets/images/top/flow_03.webp" width="184" />
+                            <div class="flow__caption"><strong>料金提示・同意</strong></div>
+                        </div>
+                    </li>
+                    <li class="flow__item"><span class="flow__number">04</span>
+                        <div class="flow__card"><img alt="" height="150" loading="lazy"
+                                src="assets/images/top/flow_04.webp" width="184" />
+                            <div class="flow__caption"><strong>修理</strong><small>最短30分</small></div>
+                        </div>
+                    </li>
+                    <li class="flow__item"><span class="flow__number">05</span>
+                        <div class="flow__card"><img alt="" height="150" loading="lazy"
+                                src="assets/images/top/flow_05.webp" width="184" />
+                            <div class="flow__caption"><strong>お渡し・保証説明</strong></div>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="section faq-section" id="faq">
+            <div class="container">
+                <h2 class="section-title">よくある質問</h2>
+                <div class="faq-list">
+                    <details class="faq">
+                        <summary><span class="faq__badge" aria-hidden="true">Q</span><span
+                                class="faq__question">データは本当に消えませんか？</span><span aria-hidden="true"
+                                class="faq__chevron"></span></summary>
+                        <div class="faq__answer"><span class="faq__badge faq__badge--answer"
+                                aria-hidden="true">A</span><span
+                                class="faq__answer-text">画面交換やバッテリー交換など、まちスマで対応する修理は基本的にデータはそのままで完了します。初期化が<br
+                                    class="is-pc">必要なケースは事前に必ずご説明し、同意をいただいてから作業します。</span>
+                        </div>
+                    </details>
+                    <details class="faq">
+                        <summary><span class="faq__badge" aria-hidden="true">Q</span><span
+                                class="faq__question">修理できなかった場合、費用はかかりますか？</span><span aria-hidden="true"
+                                class="faq__chevron"></span></summary>
+                        <div class="faq__answer"><span class="faq__badge faq__badge--answer"
+                                aria-hidden="true">A</span><span
+                                class="faq__answer-text">診断のみ、修理不可と判断した場合も費用は一切いただきません。まずはお気軽にご相談ください。</span></div>
+                    </details>
+                    <details class="faq">
+                        <summary><span class="faq__badge" aria-hidden="true">Q</span><span
+                                class="faq__question">保証期間中に同じ箇所が壊れたら？</span><span aria-hidden="true"
+                                class="faq__chevron"></span></summary>
+                        <div class="faq__answer"><span class="faq__badge faq__badge--answer"
+                                aria-hidden="true">A</span><span
+                                class="faq__answer-text">保証期間内であれば同一箇所の再修理を承っています。気軽にご相談ください（詳しい保証条件は店舗にてご確認ください）。</span>
+                        </div>
+                    </details>
+                    <details class="faq">
+                        <summary><span class="faq__badge" aria-hidden="true">Q</span><span
+                                class="faq__question">他の修理店で断られた機種でも見てもらえますか？</span><span aria-hidden="true"
+                                class="faq__chevron"></span></summary>
+                        <div class="faq__answer"><span class="faq__badge faq__badge--answer"
+                                aria-hidden="true">A</span><span
+                                class="faq__answer-text">対応できるケースもあります。まずは症状と機種をLINEまたはお電話でご相談ください。</span></div>
+                    </details>
+                    <details class="faq">
+                        <summary><span class="faq__badge" aria-hidden="true">Q</span><span
+                                class="faq__question">予約は必要ですか？</span><span aria-hidden="true"
+                                class="faq__chevron"></span></summary>
+                        <div class="faq__answer"><span class="faq__badge faq__badge--answer"
+                                aria-hidden="true">A</span><span
+                                class="faq__answer-text">予約不要でもご相談いただけますが、混雑状況によりお待たせする場合があります。事前のLINE・お電話・オンライン予約でのご予約がスムーズです。</span>
+                        </div>
+                    </details>
+                    <details class="faq">
+                        <summary><span class="faq__badge" aria-hidden="true">Q</span><span
+                                class="faq__question">お支払い方法は？</span><span aria-hidden="true"
+                                class="faq__chevron"></span></summary>
+                        <div class="faq__answer"><span class="faq__badge faq__badge--answer"
+                                aria-hidden="true">A</span><span
+                                class="faq__answer-text">現金の他、クレジットカードやその他キャッシュレス決済にも対応しています（対応状況は店舗により異なります）。</span>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="section news" id="news">
+            <div class="container">
+                <h2 class="section-title">最新記事</h2>
+                <div class="news__grid">
+                    <!-- CMS：最新公開順に3件出力。個別記事URL・画像・カテゴリ・タイトル・抜粋・公開日を差し替え。現在は表示確認用の仮データです。 -->
+                    <article class="news__card">
+                        <a class="news__link" href="https://iphone-comfort.com/tips" target="_blank"
+                            rel="noopener noreferrer">
+                            <div class="news__thumb" aria-hidden="true"><!-- CMS：サムネイル画像 --></div>
+                            <ul class="news__categories">
+                                <li>テキスト</li>
+                                <li>テキスト</li>
+                            </ul>
+                            <h3 class="news__title">タイトルタイトルタイトルタイトルタイトルタイトルタイトルタイトルタイトルタイトル</h3>
+                            <p class="news__excerpt">テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                            <div class="news__meta">
+                                <time datetime="2026-11-29">2026年11月29日</time>
+                                <span class="news__arrow" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none">
+                                        <path d="M3 1L7 5L3 9" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg></span>
+                            </div>
+                        </a>
+                    </article>
+                    <article class="news__card">
+                        <a class="news__link" href="https://iphone-comfort.com/tips" target="_blank"
+                            rel="noopener noreferrer">
+                            <div class="news__thumb" aria-hidden="true"><!-- CMS：サムネイル画像 --></div>
+                            <ul class="news__categories">
+                                <li>テキスト</li>
+                                <li>テキスト</li>
+                            </ul>
+                            <h3 class="news__title">タイトルタイトルタイトルタイトルタイトルタイトルタイトルタイトルタイトルタイトル</h3>
+                            <p class="news__excerpt">テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                            <div class="news__meta">
+                                <time datetime="2026-11-28">2026年11月28日</time>
+                                <span class="news__arrow" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none">
+                                        <path d="M3 1L7 5L3 9" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg></span>
+                            </div>
+                        </a>
+                    </article>
+                    <article class="news__card">
+                        <a class="news__link" href="https://iphone-comfort.com/tips" target="_blank"
+                            rel="noopener noreferrer">
+                            <div class="news__thumb" aria-hidden="true"><!-- CMS：サムネイル画像 --></div>
+                            <ul class="news__categories">
+                                <li>テキスト</li>
+                                <li>テキスト</li>
+                            </ul>
+                            <h3 class="news__title">タイトルタイトルタイトルタイトルタイトルタイトルタイトルタイトルタイトルタイトル</h3>
+                            <p class="news__excerpt">テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト</p>
+                            <div class="news__meta">
+                                <time datetime="2026-11-27">2026年11月27日</time>
+                                <span class="news__arrow" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none">
+                                        <path d="M3 1L7 5L3 9" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg></span>
+                            </div>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- CMS：共通フッター。既存ページへのリンクは本番ルートへ変更してください。 -->
+    <footer class="footer">
+        <div class="footer__inner">
+            <div class="footer__group">
+                <h2>店舗情報</h2>
+                <ul>
+                    <li><a href="stores.html">店舗一覧を見る</a></li>
+                </ul>
+            </div>
+            <div class="footer__group">
+                <h2>店舗名リンク一覧</h2>
+                <!-- CMS：店舗マスタから指定順に店舗名・詳細URLを出力。footer.js が列数を調整します。 -->
+                <ul class="footer__stores">
+                    <li><a href="https://iphone-comfort.com/stores/itinomiya" target="_blank"
+                            rel="noopener noreferrer">テラスウォーク一宮店</a></li>
+                    <li><a href="https://iphone-comfort.com/stores/komaki" target="_blank"
+                            rel="noopener noreferrer">ドン・キホーテUNY小牧店</a></li>
+                    <li><a href="https://iphone-comfort.com/stores/kasugai" target="_blank"
+                            rel="noopener noreferrer">イオン春日井店</a></li>
+                    <li><a href="https://iphone-comfort.com/stores/toyohashi" target="_blank"
+                            rel="noopener noreferrer">イオン豊橋南店</a></li>
+                    <li><a href="https://iphone-comfort.com/stores/okazaki" target="_blank"
+                            rel="noopener noreferrer">岡崎店</a></li>
+                    <li><a href="https://iphone-comfort.com/stores/toyota" target="_blank"
+                            rel="noopener noreferrer">豊田市駅前GAZA専門店街</a></li>
+                    <li><a href="https://iphone-comfort.com/stores/toyokawa" target="_blank"
+                            rel="noopener noreferrer">豊川店</a></li>
+                    <li><a href="https://iphone-comfort.com/stores/ichihara" target="_blank"
+                            rel="noopener noreferrer">市原店</a></li>
+                </ul>
+            </div>
+            <div class="footer__group">
+                <h2>コラム</h2>
+                <ul>
+                    <li><a href="https://iphone-comfort.com/tips" target="_blank"
+                            rel="noopener noreferrer">スマホのお役立ち情報</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <p>運営会社：まちスマ株式会社</p><a href="https://iphone-comfort.com/privacy-policy" target="_blank"
+                rel="noopener noreferrer">プライバシーポリシー</a>
+        </div>
+    </footer>
+</body>
+
+</html>

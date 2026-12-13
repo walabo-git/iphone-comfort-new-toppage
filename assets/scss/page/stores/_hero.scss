@@ -1,0 +1,207 @@
+@use "../../foundation/variables" as *;
+@use "../../foundation/mixin" as mq;
+@use "../../foundation/function" as *;
+
+.store-intro {
+  background: $color-wh;
+  padding-block: get-sp-vw(24);
+
+  @include mq.mq(md) {
+    padding-block: get-content-vw(40) get-content-vw(64);
+  }
+
+  &__trust {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    list-style: none;
+    margin: 0 0 get-sp-vw(16);
+    padding: get-sp-vw(8) 0;
+    background: $color-bl;
+    color: $color-wh;
+    border-radius: get-sp-vw(4);
+    font-size: get-sp-vw(12);
+    font-weight: 700;
+    line-height: 1.333333;
+    letter-spacing: .05em;
+    text-align: center;
+
+    @include mq.mq(md) {
+      margin-bottom: get-content-vw(40);
+      padding-block: get-content-vw(24);
+      border-radius: get-content-vw(10);
+      font-size: get-content-vw(22);
+      line-height: 1.181818;
+    }
+
+    li {
+      position: relative;
+      white-space: nowrap;
+
+      &+li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 1px;
+        height: get-sp-vw(8);
+        background: currentColor;
+
+        @include mq.mq(md) {
+          height: get-content-vw(24);
+        }
+      }
+    }
+  }
+}
+
+.store-gallery {
+  &__viewport {
+    position: relative;
+    touch-action: pan-y;
+  }
+
+  &__track {
+    overflow: hidden;
+
+    &:not(.swiper-initialized) .store-gallery__slide:not(:first-child) {
+      display: none;
+    }
+
+    border-radius: get-sp-vw(4);
+
+    @include mq.mq(md) {
+      border-radius: get-content-vw(10);
+    }
+  }
+
+  &__slide {
+    aspect-ratio: 3 / 2;
+    background: $color-gy3;
+
+    @include mq.mq(md) {
+      aspect-ratio: 5 / 2;
+    }
+
+    &:nth-child(2n) {
+      background: $color-gy;
+    }
+
+    picture,
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    img {
+      object-fit: cover;
+    }
+  }
+
+  &__prev,
+  &__next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: get-sp-vw(24);
+    height: get-sp-vw(24);
+    padding: 0;
+    border: 1px solid $color-gy3;
+    border-radius: 50%;
+    background: $color-wh;
+    color: $color-bl;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .15);
+    z-index: 1;
+
+    @include mq.mq(md) {
+      width: get-content-vw(48);
+      height: get-content-vw(48);
+    }
+
+    &::after {
+      content: "";
+      width: get-sp-vw(6);
+      height: get-sp-vw(6);
+      border-top: 2px solid currentColor;
+      border-right: 2px solid currentColor;
+
+      @include mq.mq(md) {
+        width: get-content-vw(9);
+        height: get-content-vw(9);
+      }
+    }
+  }
+
+  &__prev {
+    left: 0;
+
+    @include mq.mq(md) {
+      left: max(calc(0px - get-content-vw(24)),
+        calc(8px - max(#{$pc-gutter}px, (100vw - #{$content-width}px) / 2)));
+    }
+
+    &::after {
+      transform: rotate(-135deg);
+    }
+  }
+
+  &__next {
+    right: 0;
+
+    @include mq.mq(md) {
+      right: max(calc(0px - get-content-vw(24)),
+        calc(8px - max(#{$pc-gutter}px, (100vw - #{$content-width}px) / 2)));
+    }
+
+    &::after {
+      transform: rotate(45deg);
+    }
+  }
+
+  &__pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: get-sp-vw(3);
+    margin-top: get-sp-vw(8);
+
+    @include mq.mq(md) {
+      gap: get-content-vw(8);
+      margin-top: get-content-vw(16);
+    }
+
+    button {
+      position: relative;
+      width: get-sp-vw(5);
+      height: get-sp-vw(5);
+      border: 0;
+      padding: 0;
+      border-radius: 999px;
+      background: $color-gy3;
+
+      @include mq.mq(md) {
+        width: get-content-vw(10);
+        height: get-content-vw(10);
+      }
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: -6px -1px;
+      }
+
+      &[aria-current="true"] {
+        width: get-sp-vw(20);
+        background: $color-bl;
+
+        @include mq.mq(md) {
+          width: get-content-vw(32);
+        }
+      }
+    }
+  }
+}

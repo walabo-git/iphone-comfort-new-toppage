@@ -1,0 +1,74 @@
+@use "sass:map";
+@use "sass:math";
+@use "./variables" as v;
+
+// ========================================
+// 新しいレスポンシブ設定
+// ========================================
+
+@mixin mq($key) {
+  @media (min-width: #{map.get(v.$bp, $key)}px) {
+    @content;
+  }
+}
+
+// ========================================
+// 旧設定（移行完了後に削除）
+// ========================================
+
+$bp-wide: 1150px;
+$bp-tablet: 900px;
+$bp-sp: 600px;
+
+@mixin wide {
+  @media (max-width: $bp-wide) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin sp {
+  @media (max-width: $bp-sp) {
+    @content;
+  }
+}
+
+@mixin pc {
+  @media (width > $bp-sp) {
+    @content;
+  }
+}
+
+// 旧リキッド設定
+$content-width: 1000px;
+$pc-liquid-base: 1040px;
+$sp-liquid-base: 375px;
+
+@function liquid($value, $base: 1040, $min: 0) {
+  @return clamp(
+    #{$min}px,
+    #{math.div($value, $base) * 100}vw,
+    #{$value}px
+  );
+}
+
+@function liquid-pc($value, $min: 0) {
+  @return liquid(
+    $value,
+    math.div($pc-liquid-base, 1px),
+    $min
+  );
+}
+
+@function liquid-sp($value, $min: 0) {
+  @return liquid(
+    $value,
+    math.div($sp-liquid-base, 1px),
+    $min
+  );
+}

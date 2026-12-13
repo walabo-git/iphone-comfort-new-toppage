@@ -1,0 +1,171 @@
+@use "../../foundation/variables" as *;
+@use "../../foundation/mixin" as mq;
+@use "../../foundation/function" as *;
+
+@mixin mail-repair-hover {
+  background: $color-wh;
+  color: $color-bl;
+  border-color: $color-bl;
+  &.mail-repair__button--tel img { content: url("../images/stores/icon_tel_hover.svg"); }
+  &.mail-repair__button--line {
+    color: $color-line;
+    border-color: $color-line;
+    img { content: url("../images/stores/icon_line_hover.svg"); }
+  }
+  &.mail-repair__button--detail {
+    background: $color-bl;
+    color: $color-wh;
+    --button-arrow-bg: #{$color-wh};
+    --button-arrow-color: #{$color-bl};
+  }
+}
+
+.mail-repair {
+  padding: get-sp-vw(48) 0;
+  @include mq.mq(md) {
+    padding: get-content-vw(100) 0;
+  }
+  &__card {
+    position: relative;
+    border: 1px solid $color-lb;
+    border-radius: get-sp-vw(8) get-sp-vw(8) 0 0;
+    background: $color-wh;
+    padding: get-sp-vw(40) get-sp-vw(15);
+    display: flex;
+    flex-direction: column;
+    gap: get-sp-vw(32);
+    text-align: center;
+    @include mq.mq(md) {
+      border-radius: get-content-vw(10) get-content-vw(10) 0 0;
+      padding: get-content-vw(40) get-content-vw(40);
+      gap: get-content-vw(40);
+    }
+  }
+  &__card::before {
+    content: "";
+    position: absolute;
+    inset: -1px -1px auto;
+    height: get-sp-vw(8);
+    background: $color-lb;
+    border-radius: get-sp-vw(8) get-sp-vw(8) 0 0;
+    @include mq.mq(md) {
+      height: get-content-vw(8);
+      border-radius: get-content-vw(10) get-content-vw(10) 0 0;
+    }
+  }
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: get-sp-vw(32);
+    @include mq.mq(md) {
+      gap: get-content-vw(32);
+    }
+  }
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: get-sp-vw(16);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .04em;
+    @include mq.mq(md) {
+      gap: get-content-vw(16);
+    }
+  }
+  &__lead {
+    color: $color-lb;
+    font-size: get-sp-vw(14);
+    margin: 0;
+    @include mq.mq(md) {
+      font-size: get-content-vw(14);
+    }
+  }
+  &__title {
+    color: $color-bl;
+    font-size: get-sp-vw(24);
+    margin: 0;
+    @include mq.mq(md) {
+      font-size: get-content-vw(30);
+    }
+  }
+  &__description {
+    color: $color-bk;
+    font-size: get-sp-vw(14);
+    font-weight: 500;
+    line-height: 1.7;
+    letter-spacing: .04em;
+    margin: 0;
+    @include mq.mq(md) {
+      font-size: get-content-vw(18);
+      line-height: 1.6;
+    }
+  }
+  &__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: get-sp-vw(14);
+    @include mq.mq(md) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: get-content-vw(14);
+    }
+  }
+  &__button {
+    transition: background-color .2s, color .2s, border-color .2s;
+    @media (hover: hover) and (pointer: fine) {
+      &:hover { @include mail-repair-hover; }
+    }
+    &:focus-visible { @include mail-repair-hover; }
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: get-sp-vw(16);
+    min-height: get-sp-vw(66);
+    border: 1px solid $color-bl;
+    border-radius: 999px;
+    background: $color-bl;
+    color: $color-wh;
+    font-size: get-sp-vw(18);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .06em;
+    text-align: center;
+    text-decoration: none;
+    @include mq.mq(md) {
+      min-height: get-content-vw(66);
+      gap: get-content-vw(16);
+      font-size: get-content-vw(18);
+    }
+  }
+  &__button img {
+    width: get-sp-vw(36);
+    height: auto;
+    flex-shrink: 0;
+    @include mq.mq(md) {
+      width: get-content-vw(36);
+    }
+  }
+  &__button--tel {
+    font-size: get-sp-vw(17);
+    @include mq.mq(md) {
+      font-size: get-content-vw(17);
+    }
+  }
+  &__button--line {
+    background: $color-line;
+    border-color: $color-line;
+  }
+  &__button--detail {
+    --button-arrow-bg: #{$color-bl};
+    --button-arrow-color: #{$color-wh};
+    display: none;
+    background: $color-wh;
+    color: $color-bl;
+    border-color: $color-bl;
+    @include mq.mq(md) {
+      display: flex;
+    }
+  }
+  &__arrow {
+    width: get-content-vw(22);
+  }
+}

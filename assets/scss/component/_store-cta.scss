@@ -1,0 +1,83 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixin" as mq;
+@use "../foundation/function" as *;
+
+.store-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 420px;
+  border: 2px solid $color-yl;
+  border-radius: 10px;
+  background: $color-wh;
+  padding: clamp(18px, get-sp-vw(22), 30px) clamp(10px, get-sp-vw(12), 24px);
+  gap: clamp(12px, get-sp-vw(14), 18px);
+
+  @include mq.mq(md) {
+    max-width: get-content-vw(544);
+    border-width: 5px;
+    padding: get-content-vw(30) get-content-vw(24);
+    gap: get-content-vw(18);
+  }
+
+  // CTAタイトル
+  &__title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, get-sp-vw(10), 16px);
+    margin: 0;
+    color: $color-bk;
+    font-size: clamp(12px, get-sp-vw(14), 17px);
+    font-weight: 700;
+    text-align: center;
+
+    @include mq.mq(md) {
+      font-size: get-content-vw(25);
+      gap: get-content-vw(20);
+    }
+
+    // タイトル両側の装飾線
+    &::before,
+    &::after {
+      content: "";
+      width: 2px;
+      height: 1.1em;
+      background: $color-bl;
+      flex-shrink: 0;
+      margin-top: get-sp-vw(15);
+
+      @include mq.mq(md) {
+        margin-top: get-content-vw(15);
+      }
+    }
+
+    &::before {
+      transform: rotate(-45deg);
+    }
+
+    &::after {
+      transform: rotate(45deg);
+    }
+  }
+
+  // CTAボタン
+  & &__button {
+    width: 100%;
+    min-width: 0;
+    min-height: clamp(48px, get-sp-vw(56), 66px);
+    padding: clamp(10px, get-sp-vw(12), 16px) clamp(6px, get-sp-vw(8), 12px);
+    gap: clamp(10px, get-sp-vw(12), 16px);
+    font-size: clamp(14px, get-sp-vw(17), 20px);
+
+    @include mq.mq(md) {
+      width: get-content-vw(312);
+      min-height: get-content-vw(66);
+      font-size: get-content-vw(20);
+    }
+  }
+
+
+}

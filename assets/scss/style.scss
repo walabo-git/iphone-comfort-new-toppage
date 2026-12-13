@@ -1,0 +1,26 @@
+// 全ページ共通のエントリーポイント
+@use "foundation/variables";
+@use "foundation/reset";
+@use "foundation/base";
+@use "layout/header";
+@use "page/top/hero";
+@use "component/section";
+@use "component/button";
+@use "component/store-cta";
+@use "page/top/consult";
+@use "page/top/numbers";
+@use "page/top/reasons";
+@use "page/top/repair";
+@use "page/top/reviews";
+@use "page/top/stores";
+@use "page/top/flow";
+@use "page/top/faq";
+@use "component/article-card";
+@use "layout/footer";
+
+// 店舗一覧ページ
+@use "page/stores/hero" as stores-hero;
+
+@use "page/stores/list" as stores-list;
+
+@use "page/stores/mail-repair";

@@ -1,0 +1,245 @@
+@use "../../foundation/variables" as *;
+@use "../../foundation/mixin" as mq;
+@use "../../foundation/function" as *;
+
+.hero {
+  height: get-sp-vw(748);
+  background: url("../images/top/top_mv_sp.webp") center top / cover no-repeat;
+  position: relative;
+
+  @include mq.mq(md) {
+    background: #f9fcff url("../images/top/top_mv_pc.webp") center / cover no-repeat;
+    height: get-pc-fluid(770);
+  }
+
+
+  &__body {
+    width: 100%;
+    padding-top: get-sp-vw(112);
+    box-sizing: border-box;
+    height: 100%;
+    margin-inline: auto;
+    position: relative;
+
+    @include mq.mq(md) {
+      width: get-pc-fluid(1000);
+      max-width: #{$content-width}px;
+      padding-top: get-pc-fluid(102);
+    }
+  }
+
+  &__headline {
+    position: relative;
+    isolation: isolate;
+    text-align: center;
+    width: 100%;
+    margin: 0;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -25px -10px;
+      background: rgba($color-wh, 0.8);
+      filter: blur(20px);
+      border-radius: 30%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    @include mq.mq(md) {
+      position: static;
+      isolation: auto;
+      text-align: inherit;
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+
+  &__top {
+    display: block;
+    font-weight: 700;
+    font-size: get-sp-vw(24);
+    letter-spacing: 0;
+    white-space: nowrap;
+    margin: 0;
+    color: $color-bk;
+    line-height: 1.2;
+
+    @include mq.mq(md) {
+      margin-left: get-pc-fluid(138);
+      font-size: get-pc-fluid(50);
+      letter-spacing: 0.08em;
+    }
+  }
+
+  &__highlight {
+    display: inline-block;
+    color: $color-wh;
+    background: $color-lb;
+    font-size: 1.25em;
+    letter-spacing: 0.08em;
+    padding: get-sp-vw(1) get-sp-vw(6) get-sp-vw(3);
+    margin-right: get-sp-vw(4);
+
+    @include mq.mq(md) {
+      font-size: 1.2em;
+      padding: 0 get-pc-fluid(10);
+      margin-right: get-pc-fluid(6);
+    }
+  }
+
+
+  &__emphasis {
+    position: relative;
+    display: inline-block;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: -0.35em;
+      width: 0.19em;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background-color: $color-lb;
+      transform: translateX(-50%);
+    }
+
+    &::before {
+      left: 25%;
+    }
+
+    &::after {
+      left: 75%;
+    }
+  }
+
+
+
+  &__title {
+    display: block;
+    font-size: get-sp-vw(30);
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    margin: get-sp-vw(8) 0 get-sp-vw(20);
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+
+    @include mq.mq(md) {
+      text-align: left;
+      font-size: get-pc-fluid(70);
+      letter-spacing: 0.08em;
+      margin: get-pc-fluid(31) 0 get-pc-fluid(32);
+    }
+  }
+
+  &__logo {
+    display: block;
+    width: get-sp-vw(331);
+    max-width: calc(100% - 32px);
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+
+    @include mq.mq(md) {
+      width: get-pc-fluid(614);
+      max-width: 100%;
+      max-height: 138px;
+      margin: 0 get-pc-fluid(92) 0;
+    }
+  }
+
+  &__badges {
+    display: flex;
+    gap: get-sp-vw(6);
+    justify-content: center;
+
+    list-style: none;
+    margin: get-sp-vw(46) auto 0;
+    padding: 0;
+
+    @include mq.mq(md) {
+      gap: get-pc-fluid(16);
+      justify-content: flex-start;
+      margin: get-pc-fluid(98) 0 0 get-pc-fluid(92);
+    }
+  }
+
+  .zero-badge {
+    position: relative;
+    width: get-sp-vw(77);
+    aspect-ratio: 77 / 78;
+    flex-shrink: 0;
+    border-radius: 50%;
+    box-sizing: border-box;
+    padding-top: get-sp-vw(5);
+    background-color: $color-wh;
+    background-image:
+      url("../images/top/laurel-left.svg"),
+      url("../images/top/laurel-right.svg");
+    background-repeat: no-repeat;
+    background-position:
+      left 6% bottom 15%,
+      right 6% bottom 15%;
+    background-size: 33% auto;
+
+    box-shadow: 0 2px 2px rgba($color-bk, 0.1);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @include mq.mq(md) {
+      width: get-pc-fluid(133);
+      aspect-ratio: 133 / 134;
+      padding-top: get-pc-fluid(10);
+      box-shadow: 0 4px 4px rgba($color-bk, 0.1);
+    }
+
+    &__label {
+      position: absolute;
+      top: calc(-1 * get-sp-vw(7));
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: get-sp-vw(17);
+      font-weight: 700;
+      color: $color-bk;
+      paint-order: stroke;
+      -webkit-text-stroke: 3px $color-wh;
+      white-space: nowrap;
+      line-height: 1.5;
+
+      @include mq.mq(md) {
+        top: calc(-1 * get-pc-fluid(12));
+        font-size: get-pc-fluid(30);
+      }
+    }
+
+    &__price {
+      font-family: $font-en;
+      font-size: get-sp-vw(48);
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1;
+      color: $color-bl;
+
+      @include mq.mq(md) {
+        font-size: get-pc-fluid(82);
+        padding-bottom: get-pc-fluid(11);
+      }
+
+      small {
+        font-family: $font-sans;
+        font-size: get-sp-vw(12);
+        font-style: normal;
+
+        @include mq.mq(md) {
+          font-size: get-pc-fluid(20);
+        }
+      }
+    }
+  }
+}

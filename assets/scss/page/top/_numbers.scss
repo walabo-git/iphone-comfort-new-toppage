@@ -1,0 +1,138 @@
+@use "../../foundation/variables" as *;
+@use "../../foundation/mixin" as mq;
+@use "../../foundation/function" as *;
+
+.numbers {
+  background: $color-lb;
+  padding: clamp(34px, get-sp-vw(40), 50px) 0 clamp(40px, get-sp-vw(48), 60px);
+
+  @include mq.mq(md) {
+    padding: get-content-vw(100) 0;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: get-sp-vw(15);
+    row-gap: get-sp-vw(16);
+
+
+    @include mq.mq(md) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: get-content-vw(13);
+    }
+  }
+}
+
+.number-card {
+  border-radius: 8px;
+  background: $color-wh;
+  text-align: center;
+  padding: clamp(16px, get-sp-vw(20), 28px) clamp(6px, get-sp-vw(8), 12px);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: get-sp-vw(12);
+
+  @include mq.mq(md) {
+    min-height: get-content-vw(296);
+    padding: get-content-vw(28) get-content-vw(12) get-content-vw(20);
+  }
+
+  // 数値部分
+  &__value {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    color: $color-bl;
+    white-space: nowrap;
+    gap: clamp(2px, get-sp-vw(3), 4px);
+    font-weight: 700;
+
+    @include mq.mq(md) {
+      height: get-content-vw(65);
+      gap: get-content-vw(3);
+    }
+
+    // 累計・口コミ・最短
+    small {
+      font-size: clamp(10px, get-sp-vw(13), 15px);
+      color: $color-bk;
+      align-self: flex-end;
+
+      @include mq.mq(md) {
+        font-size: get-content-vw(15);
+      }
+    }
+
+    // メインの数字
+    strong {
+      font-family: $font-en;
+      font-size: clamp(34px, get-sp-vw(58), 64px);
+      font-style: italic;
+      font-weight: 800;
+      line-height: 0.8;
+
+      @include mq.mq(md) {
+        font-size: get-content-vw(82);
+      }
+    }
+
+    // 万台・分・円などの単位
+    span {
+      font-size: clamp(11px, get-sp-vw(16), 19px);
+      color: $color-bk;
+      align-self: flex-end;
+      line-height: 0.8;
+
+      @include mq.mq(md) {
+        font-size: get-content-vw(19);
+      }
+    }
+  }
+
+  //　累計の縦書き
+  &__label--vertical {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    line-height: 1.2;
+    letter-spacing: 0.2em;
+  }
+
+  // 各カードのイラスト
+  >img {
+    height: clamp(64px, get-sp-vw(80), 106px);
+    max-width: min(100%, clamp(84px, get-sp-vw(105), 158px));
+    object-fit: contain;
+
+    @include mq.mq(md) {
+      height: get-content-vw(106);
+      max-width: min(100%, get-content-vw(158));
+    }
+  }
+
+  // Google口コミの星
+  &__stars {
+    max-width: min(100%, clamp(80px, get-sp-vw(100), 140px));
+
+    @include mq.mq(md) {
+      max-width: min(100%, get-content-vw(192));
+    }
+  }
+
+  // カード下部の説明ラベル
+  p {
+    font-size: clamp(9px, get-sp-vw(11), 13px);
+    line-height: 1.4;
+    font-weight: 700;
+    background: $color-yl;
+    border-radius: 99px;
+    margin: 0;
+    padding: clamp(3px, get-sp-vw(4), 6px) clamp(10px, get-sp-vw(12), 16px);
+
+    @include mq.mq(md) {
+      font-size: get-content-vw(15);
+      padding: get-content-vw(4) get-content-vw(12);
+    }
+  }
+}
